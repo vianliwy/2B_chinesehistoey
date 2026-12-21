@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鄭和下西洋｜24格航海溫習室</title>
+  <style>
+    :root {
+      --sea-deep: #1b4965;
+      --sea-mid: #2c7da0;
+      --sea-light: #e0f2f7;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --parchment: #fffdf7;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct: #15803d;
+      --correct-bg: #dcfce7;
+      --wrong: #b91c1c;
+      --wrong-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #cbe7f5 0%, #eaf6fb 45%, #fdf8ec 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 18px 14px 40px;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header-banner {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--sea-deep), var(--sea-mid));
+      color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(27, 73, 101, 0.22);
+    }
+    .header-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: 0.5px;
+    }
+    .header-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+    .card {
+      background: var(--parchment);
+      border: 1.5px solid #e6dcc6;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+    .hidden { display: none !important; }
+
+    /* 表單同按鈕 */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: var(--sea-deep);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fff;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--sea-mid);
+      box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.15);
+    }
+    button {
+      width: 100%;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--sea-deep), var(--sea-mid));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    button:hover { opacity: 0.93; }
+    button:active { transform: scale(0.98); }
+    button:disabled { background: #94a3b8; cursor: not-allowed; opacity: 0.8; }
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+
+    /* 頭像選擇器 */
+    .avatar-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f0f9ff;
+      border: 1.5px dashed #7dd3fc;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .avatar-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) {
+      .avatar-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .avatar-option {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .avatar-option:hover { border-color: var(--sea-mid); background: #f0f9ff; }
+    .avatar-option.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+    .avatar-option .emoji { font-size: 1.9rem; display: block; }
+    .avatar-option .name { font-size: 0.78rem; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .color-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .color-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .color-dot.selected {
+      outline: 3px solid var(--sea-deep);
+      transform: scale(1.12);
+    }
+
+    /* 玩家資訊列 */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .player-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .player-badge .avatar-circle {
+      width: 46px;
+      height: 46px;
+      font-size: 1.55rem;
+    }
+    .stat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--sea-light);
+      color: var(--sea-deep);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .pill.gold { background: var(--gold-soft); color: #92400e; }
+
+    /* 24格航行地圖 */
+    .map-card {
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+    .map-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sea-deep);
+      margin-bottom: 10px;
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .map-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .tile {
+      position: relative;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .tile .num {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+    .tile.landmark {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #854d0e;
+      font-weight: 700;
+    }
+    .tile.start {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #166534;
+      font-weight: 800;
+    }
+    .tile.goal {
+      background: linear-gradient(135deg, #fde68a, #fbbf24);
+      border-color: #d97706;
+      color: #78350f;
+      font-weight: 800;
+    }
+    .tile.passed {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: var(--sea-deep);
+    }
+    .tile.current {
+      background: #fff;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+      transform: scale(1.04);
+      z-index: 2;
+    }
+    .ship-token {
+      font-size: 1.25rem;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    /* 骰仔區域 */
+    .dice-area {
+      text-align: center;
+      padding: 14px 0 6px;
+    }
+    .dice {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      background: #fff;
+      border: 3px solid var(--sea-deep);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--sea-deep);
+      box-shadow: 0 6px 16px rgba(27, 73, 101, 0.16);
+    }
+    .dice.rolling { animation: shake 0.14s infinite; }
+    @keyframes shake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(10deg) scale(1.06); }
+      50% { transform: rotate(0deg) scale(1); }
+      75% { transform: rotate(-10deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* 答題區域 */
+    .mode-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--sea-light);
+      color: var(--sea-deep);
+    }
+    .mode-badge.review {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid #cbd5e1;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .option-btn:hover { border-color: var(--sea-mid); background: #f0f9ff; }
+    .option-btn.selected { border-color: var(--sea-deep); background: #e0f2fe; font-weight: 700; }
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .feedback-box.ok { background: var(--correct-bg); color: var(--correct); border: 1px solid #86efac; }
+    .feedback-box.no { background: var(--wrong-bg); color: var(--wrong); border: 1px solid #fca5a5; }
+    .status-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-banner">
+      <h1>⛵ 鄭和下西洋｜24 格航海溫習室</h1>
+      <p>從 <strong>南京</strong> 出發，答題前進，12 日內航向 <strong>非洲東岸</strong>！</p>
+    </div>
+
+    <!-- 1. 登入及自選頭像 -->
+    <div id="login-screen" class="card">
+      <div class="form-row">
+        <div>
+          <label for="classNo">學號</label>
+          <input type="text" id="classNo" placeholder="例如：12" />
+        </div>
+        <div>
+          <label for="studentName">姓名</label>
+          <input type="text" id="studentName" placeholder="例如：陳大文" />
+        </div>
+      </div>
+
+      <label>揀選你嘅船長造型</label>
+      <div class="avatar-preview-box">
+        <div class="avatar-circle" id="preview-avatar" style="background:#bae6fd;">🧑‍✈️</div>
+        <div>
+          <div style="font-weight:700;color:var(--sea-deep);">準備啟航！</div>
+          <div style="font-size:0.86rem;color:var(--muted);">系統會按「學號 + 姓名」自動記住你嘅航行進度同錯題簿。</div>
+        </div>
+      </div>
+
+      <div class="avatar-grid" id="avatar-grid"></div>
+
+      <label>頭像底色</label>
+      <div class="color-row" id="color-row"></div>
+
+      <button class="btn-gold" onclick="enterGame()">登上寶船，開始今日航行 ⛵</button>
+    </div>
+
+    <!-- 2. 遊戲主畫面（地圖 + 骰仔 / 答題 / 完成） -->
+    <div id="game-screen" class="hidden">
+      <div class="card">
+        <div class="status-bar">
+          <div class="player-badge">
+            <div class="avatar-circle" id="hud-avatar"></div>
+            <div>
+              <div style="font-weight:800;font-size:1.05rem;" id="hud-name"></div>
+              <div style="font-size:0.82rem;color:var(--muted);" id="hud-day"></div>
+            </div>
+          </div>
+          <div class="stat-pills">
+            <span class="pill" id="hud-pos">📍 0 / 24 格</span>
+            <span class="pill gold" id="hud-today">🎲 未搖骰仔</span>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-legend">
+            <span>🚩 起點：南京</span>
+            <span id="remain-text">仲差 24 格到終點</span>
+            <span>🏁 終點：非洲東岸</span>
+          </div>
+          <div class="map-grid" id="map-grid"></div>
+        </div>
+
+        <!-- 搖骰仔區域 -->
+        <div id="dice-panel" class="dice-area">
+          <div class="dice" id="dice-box">🎲</div>
+          <div id="dice-msg" style="font-weight:700;margin-bottom:14px;">㩒下面搖骰仔，決定今日要推進幾多格！</div>
+          <button id="roll-btn" class="btn-gold" onclick="rollDailyDice()">搖骰仔出發</button>
+        </div>
+
+        <!-- 答題區域 -->
+        <div id="quiz-panel" class="hidden">
+          <div id="mode-badge" class="mode-badge">今日推進中</div>
+          <div class="q-text" id="q-text"></div>
+          <div id="options-box"></div>
+          <button id="submit-ans-btn" onclick="submitAnswer()" disabled>確認答案</button>
+          <div id="feedback-box" class="feedback-box hidden"></div>
+          <button id="next-action-btn" class="btn-gold hidden" style="margin-top:12px;" onclick="nextAction()">繼續</button>
+        </div>
+
+        <!-- 完成今日 / 抵達終點 -->
+        <div id="done-panel" class="hidden" style="text-align:center;padding:14px 0;">
+          <div id="done-emoji" style="font-size:3.2rem;margin-bottom:8px;">🎉</div>
+          <h2 id="done-title" style="margin:0 0 8px;color:var(--sea-deep);"></h2>
+          <p id="done-desc" style="color:var(--muted);margin:0 0 14px;line-height:1.5;"></p>
+          <div id="sheet-status" class="pill" style="display:inline-block;margin-bottom:14px;">正在同步至老師紀錄表...</div>
+          <button onclick="logout()">返回首頁（轉學生／登出）</button>
+        </div>
+
+        <div class="status-note">提示：每格必須答啱先會前進；如果有答錯，答啱後要即時完成錯題簿重溫！</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= 設定區 =======
+    const SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_URL_HERE"; // <-- 貼上你第一步複製嘅 Google Apps Script 網址
+    const TOTAL_STEPS = 24;
+    const MAX_DAYS = 12;
+
+    // 8 款角色造型
+    const AVATARS = [
+      { emoji: "🧑‍✈️", label: "小船長" },
+      { emoji: "👩‍✈️", label: "女船長" },
+      { emoji: "🧑‍🎓", label: "小書生" },
+      { emoji: "👩‍🎓", label: "女學士" },
+      { emoji: "🧭", label: "領航員" },
+      { emoji: "🐼", label: "熊貓" },
+      { emoji: "🐱", label: "小貓" },
+      { emoji: "🦊", label: "小狐" }
+    ];
+    const BG_COLORS = ["#bae6fd", "#fecaca", "#bbf7d0", "#fef08a", "#e9d5ff", "#fed7aa"];
+
+    // 航線地標（0=起點南京，24=終點非洲東岸）
+    const LANDMARKS = {
+      0: "南京",
+      3: "劉家港",
+      6: "占城",
+      9: "爪哇",
+      12: "滿剌加",
+      16: "錫蘭",
+      20: "忽魯謨斯",
+      22: "紅海",
+      24: "非洲東岸"
+    };
+
+    // 範例題庫（遲啲你貼你嘅題庫過嚟，我會一次過幫你換晒落呢度！）
+    const questionPool = [
+      { id: "q1", q: "鄭和下西洋最遠曾到達以下哪個地區？", options: ["美洲東岸", "非洲東岸", "歐洲地中海", "澳洲"], answer: 1, explain: "鄭和七次下西洋，最遠到達紅海沿岸及非洲東岸一帶。" },
+      { id: "q2", q: "鄭和下西洋的出發起點通常是哪裡附近？", options: ["北京", "西安", "南京（劉家港）", "廣州"], answer: 2, explain: "鄭和船隊於南京建造寶船，並從南京附近的劉家港出海。" },
+      { id: "q3", q: "明初派鄭和下西洋的皇帝是哪一位？", options: ["明太祖朱元璋", "明成祖朱棣", "明仁宗", "明神宗"], answer: 1, explain: "明成祖朱棣派鄭和七次下西洋（最後一次在明宣宗時進行）。" },
+      { id: "q4", q: "北宋初年，宋太祖為解決藩鎮割據，推行哪項基本國策？", options: ["重武輕文", "強幹弱枝", "閉關鎖國", "和親政策"], answer: 1, explain: "宋太祖推行「強幹弱枝」，將兵權、政權及財權收歸中央。" },
+      { id: "q5", q: "北宋「王安石變法」中，哪項措施旨在青黃不接時貸款給農民？", options: ["保甲法", "青苗法", "保馬法", "科舉改革"], answer: 1, explain: "青苗法由政府在春夏青黃不接時貸款給農民，秋收後連本帶利歸還。" },
+      { id: "q6", q: "元朝在地方推行哪種行政制度，成為後世中國「省制」的開端？", options: ["郡縣制", "分封制", "行省制", "察舉制"], answer: 2, explain: "元朝設立行中書省（簡稱行省），影響了後世的省份劃分。" },
+      { id: "q7", q: "明太祖朱元璋借哪宗案件廢除了自秦漢以來的「丞相」制度？", options: ["胡惟庸案", "文字獄", "靖難之役", "土木之變"], answer: 0, explain: "明太祖借胡惟庸案廢除丞相制度，權分六部，直接對皇帝負責。" },
+      { id: "q8", q: "明成祖朱棣在位時，將都城從南京遷往哪一個城市？", options: ["開封", "洛陽", "北京", "長安"], answer: 2, explain: "明成祖為加強對北方邊境的防禦及鞏固統治，於 1421 年遷都北京。" },
+      { id: "q9", q: "南宋與金訂立《紹興和議》後，雙方以哪一條線作為分界？", options: ["黃河至長江", "淮河至大散關", "長城", "珠江"], answer: 1, explain: "《紹興和議》規定南宋向金稱臣納貢，雙方以淮河至大散關為界。" },
+      { id: "q10", q: "宋代海外貿易發達，政府在主要港口設立什麼機構管理市舶稅收？", options: ["市舶司", "軍機處", "中書省", "內閣"], answer: 0, explain: "宋朝在廣州、泉州、明州等地設立市舶司，專責管理海外貿易。" }
+    ];
+    // ======================
+
+    let selectedAvatar = AVATARS[0].emoji;
+    let selectedBg = BG_COLORS[0];
+    let currentKey = "";
+    let state = null;
+
+    // 回合狀態
+    let currentQuestion = null;
+    let selectedOpt = null;
+    let inMistakeReview = false;
+    let currentStepMistakes = []; // 今格答錯過嘅題目（要用嚟即時重溫）
+    let pendingWrongQueue = [];   // 錯題簿排隊重做
+
+    // 初始化頭像選擇器
+    function initLoginUI() {
+      const grid = document.getElementById("avatar-grid");
+      grid.innerHTML = "";
+      AVATARS.forEach((a, i) => {
+        const div = document.createElement("div");
+        div.className = "avatar-option" + (i === 0 ? " selected" : "");
+        div.innerHTML = `<span class="emoji">${a.emoji}</span><span class="name">${a.label}</span>`;
+        div.onclick = () => {
+          document.querySelectorAll(".avatar-option").forEach(el => el.classList.remove("selected"));
+          div.classList.add("selected");
+          selectedAvatar = a.emoji;
+          document.getElementById("preview-avatar").textContent = selectedAvatar;
+        };
+        grid.appendChild(div);
+      });
+
+      const colorRow = document.getElementById("color-row");
+      colorRow.innerHTML = "";
+      BG_COLORS.forEach((c, i) => {
+        const dot = document.createElement("div");
+        dot.className = "color-dot" + (i === 0 ? " selected" : "");
+        dot.style.background = c;
+        dot.onclick = () => {
+          document.querySelectorAll(".color-dot").forEach(el => el.classList.remove("selected"));
+          dot.classList.add("selected");
+          selectedBg = c;
+          document.getElementById("preview-avatar").style.background = selectedBg;
+        };
+        colorRow.appendChild(dot);
+      });
+    }
+    initLoginUI();
+
+    function getStorageKey(classNo, name) {
+      return `zhenghe_s2_${classNo}_${name}`;
+    }
+
+    function enterGame() {
+      const classNo = document.getElementById("classNo").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+      if (!classNo || !name) {
+        alert("請先填寫學號同姓名！");
+        return;
+      }
+      currentKey = getStorageKey(classNo, name);
+      const saved = localStorage.getItem(currentKey);
+
+      if (saved) {
+        state = JSON.parse(saved);
+        state.avatar = selectedAvatar;
+        state.avatarBg = selectedBg;
+      } else {
+        state = {
+          classNo,
+          name,
+          avatar: selectedAvatar,
+          avatarBg: selectedBg,
+          pos: 0,
+          dayCount: 0,
+          lastRoll: null,
+          usedIds: [],
+          todayTarget: 0,
+          todayDone: 0
+        };
+      }
+      saveState();
+
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("game-screen").classList.remove("hidden");
+      renderHUD();
+      renderMap();
+
+      if (state.pos >= TOTAL_STEPS) {
+        showDonePanel(true);
+      } else if (state.todayTarget > 0 && state.todayDone < state.todayTarget) {
+        document.getElementById("dice-panel").classList.add("hidden");
+        document.getElementById("quiz-panel").classList.remove("hidden");
+        loadNextStepQuestion();
+      } else {
+        document.getElementById("dice-panel").classList.remove("hidden");
+        document.getElementById("quiz-panel").classList.add("hidden");
+        document.getElementById("done-panel").classList.add("hidden");
+        document.getElementById("roll-btn").disabled = false;
+        document.getElementById("dice-box").textContent = "🎲";
+        document.getElementById("dice-msg").textContent = "㩒下面搖骰仔，決定今日要推進幾多格！";
+      }
+    }
+
+    function saveState() {
+      if (currentKey && state) localStorage.setItem(currentKey, JSON.stringify(state));
+    }
+
+    function renderHUD() {
+      const av = document.getElementById("hud-avatar");
+      av.textContent = state.avatar;
+      av.style.background = state.avatarBg;
+      document.getElementById("hud-name").textContent = `${state.classNo} 號｜${state.name}`;
+      document.getElementById("hud-day").textContent = `航行進度：第 ${Math.min(state.dayCount + (state.todayTarget > 0 ? 0 : 1), MAX_DAYS)} / ${MAX_DAYS} 日`;
+      document.getElementById("hud-pos").textContent = `📍 ${state.pos} / ${TOTAL_STEPS} 格`;
+      document.getElementById("remain-text").textContent = state.pos >= TOTAL_STEPS ? "已抵達終點！" : `仲差 ${TOTAL_STEPS - state.pos} 格到非洲東岸`;
+      document.getElementById("hud-today").textContent = state.todayTarget > 0
+        ? `🎲 今日：${state.todayDone} / ${state.todayTarget} 格`
+        : "🎲 未搖骰仔";
+    }
+
+    function renderMap() {
+      const grid = document.getElementById("map-grid");
+      grid.innerHTML = "";
+      for (let i = 0; i <= TOTAL_STEPS; i++) {
+        const tile = document.createElement("div");
+        let cls = "tile";
+        if (i === 0) cls += " start";
+        else if (i === TOTAL_STEPS) cls += " goal";
+        else if (LANDMARKS[i]) cls += " landmark";
+        if (i < state.pos) cls += " passed";
+        if (i === state.pos) cls += " current";
+        tile.className = cls;
+
+        const label = LANDMARKS[i] ? LANDMARKS[i] : "";
+        const token = i === state.pos ? `<div class="ship-token">${state.avatar}</div>` : (i === TOTAL_STEPS ? `<div class="ship-token">🏁</div>` : (i === 0 ? `<div class="ship-token">🚩</div>` : ""));
+        tile.innerHTML = `<span class="num">${i}</span>${token}<div>${label}</div>`;
+        grid.appendChild(tile);
+      }
+    }
+
+    // 智能骰仔：1-6 點、唔連續兩日 1 或 6、保證 12 日內到終點（可提早完成）
+    function calcAllowedRolls() {
+      const remainingSteps = TOTAL_STEPS - state.pos;
+      const daysLeftIncludingToday = Math.max(1, MAX_DAYS - state.dayCount);
+      const minNeeded = Math.max(1, remainingSteps - (daysLeftIncludingToday - 1) * 6);
+      const maxAllowed = Math.min(6, remainingSteps);
+
+      let candidates = [];
+      for (let r = minNeeded; r <= maxAllowed; r++) {
+        if (state.lastRoll === 1 && r === 1) continue;
+        if (state.lastRoll === 6 && r === 6) continue;
+        candidates.push(r);
+      }
+      // 萬一因連續規則篩晒（極少數邊界情況），放寬回範圍內
+      if (candidates.length === 0) {
+        for (let r = minNeeded; r <= maxAllowed; r++) candidates.push(r);
+      }
+      return candidates;
+    }
+
+    function rollDailyDice() {
+      const rollBtn = document.getElementById("roll-btn");
+      const diceBox = document.getElementById("dice-box");
+      const msg = document.getElementById("dice-msg");
+      rollBtn.disabled = true;
+      diceBox.classList.add("rolling");
+      msg.textContent = "海風吹起，搖緊骰仔...";
+
+      const allowed = calcAllowedRolls();
+      let count = 0;
+      const timer = setInterval(() => {
+        diceBox.textContent = Math.floor(Math.random() * 6) + 1;
+        count++;
+        if (count >= 12) {
+          clearInterval(timer);
+          diceBox.classList.remove("rolling");
+          const rolled = allowed[Math.floor(Math.random() * allowed.length)];
+          diceBox.textContent = rolled;
+
+          state.dayCount++;
+          state.lastRoll = rolled;
+          state.todayTarget = rolled;
+          state.todayDone = 0;
+          saveState();
+          renderHUD();
+
+          msg.textContent = `今日搖到 ${rolled} 點！答啱 ${rolled} 格就完成今日航程！`;
+          setTimeout(() => {
+            document.getElementById("dice-panel").classList.add("hidden");
+            document.getElementById("quiz-panel").classList.remove("hidden");
+            loadNextStepQuestion();
+          }, 1100);
+        }
+      }, 90);
+    }
+
+    function pickUnusedQuestion() {
+      let available = questionPool.filter(q => !state.usedIds.includes(q.id));
+      if (available.length === 0) {
+        // 如果題庫全部出晒一次，重設避免卡死
+        state.usedIds = [];
+        available = [...questionPool];
+      }
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      state.usedIds.push(chosen.id);
+      saveState();
+      return chosen;
+    }
+
+    function loadNextStepQuestion() {
+      selectedOpt = null;
+      document.getElementById("feedback-box").classList.add("hidden");
+      document.getElementById("next-action-btn").classList.add("hidden");
+      const submitBtn = document.getElementById("submit-ans-btn");
+      submitBtn.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      const badge = document.getElementById("mode-badge");
+      if (pendingWrongQueue.length > 0) {
+        inMistakeReview = true;
+        currentQuestion = pendingWrongQueue[0];
+        badge.className = "mode-badge review";
+        badge.textContent = `📕 錯題簿重溫（仲有 ${pendingWrongQueue.length} 題）`;
+      } else {
+        inMistakeReview = false;
+        currentQuestion = pickUnusedQuestion();
+        badge.className = "mode-badge";
+        badge.textContent = `⛵ 推進第 ${state.pos + 1} 格（今日 ${state.todayDone + 1} / ${state.todayTarget}）`;
+      }
+
+      document.getElementById("q-text").textContent = currentQuestion.q;
+      const box = document.getElementById("options-box");
+      box.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      currentQuestion.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${labels[i]}. ${opt}`;
+        btn.onclick = () => {
+          document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedOpt = i;
+          submitBtn.disabled = false;
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function submitAnswer() {
+      const submitBtn = document.getElementById("submit-ans-btn");
+      const fb = document.getElementById("feedback-box");
+      const nextBtn = document.getElementById("next-action-btn");
+      const labels = ["A", "B", "C", "D"];
+      const isRight = selectedOpt === currentQuestion.answer;
+
+      submitBtn.classList.add("hidden");
+      fb.classList.remove("hidden");
+      nextBtn.classList.remove("hidden");
+      document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+
+      if (inMistakeReview) {
+        if (isRight) {
+          pendingWrongQueue.shift();
+          fb.className = "feedback-box ok";
+          fb.innerHTML = `✅ <strong>重溫答啱！</strong> ${currentQuestion.explain}`;
+          nextBtn.textContent = pendingWrongQueue.length > 0 ? "繼續下一題錯題簿" : "完成錯題簿，繼續航行";
+        } else {
+          fb.className = "feedback-box no";
+          fb.innerHTML = `❌ <strong>仲未啱喔！</strong> 正確答案係 ${labels[currentQuestion.answer]}。解析：${currentQuestion.explain}`;
+          nextBtn.textContent = "再重做一次此題";
+        }
+      } else {
+        if (isRight) {
+          state.pos = Math.min(TOTAL_STEPS, state.pos + 1);
+          state.todayDone++;
+          saveState();
+          renderHUD();
+          renderMap();
+
+          fb.className = "feedback-box ok";
+          if (currentStepMistakes.length > 0) {
+            pendingWrongQueue = [...currentStepMistakes];
+            currentStepMistakes = [];
+            fb.innerHTML = `✅ <strong>答啱！前進 1 格！</strong><br>${currentQuestion.explain}<br><em>接下來請即時完成啱啱答錯嘅 ${pendingWrongQueue.length} 題錯題簿！</em>`;
+            nextBtn.textContent = "進入錯題簿重溫";
+          } else {
+            fb.innerHTML = `✅ <strong>答啱！前進 1 格！</strong> ${currentQuestion.explain}`;
+            nextBtn.textContent = (state.pos >= TOTAL_STEPS || state.todayDone >= state.todayTarget) ? "完成今日航程" : "挑戰下一格";
+          }
+        } else {
+          currentStepMistakes.push(currentQuestion);
+          fb.className = "feedback-box no";
+          fb.innerHTML = `❌ <strong>答錯咗，暫時唔前進。</strong> 正確答案係 ${labels[currentQuestion.answer]}。<br>解析：${currentQuestion.explain}<br><em>會先出多條新題目俾你，答啱後要再重溫此題喔！</em>`;
+          nextBtn.textContent = "抽多條新題目再試";
+        }
+      }
+    }
+
+    function nextAction() {
+      if (pendingWrongQueue.length > 0) {
+        loadNextStepQuestion();
+      } else if (state.pos >= TOTAL_STEPS) {
+        showDonePanel(true);
+        syncToSheet("抵達終點(非洲東岸)");
+      } else if (state.todayDone >= state.todayTarget) {
+        state.todayTarget = 0;
+        state.todayDone = 0;
+        saveState();
+        showDonePanel(false);
+        syncToSheet("完成今日航程");
+      } else {
+        loadNextStepQuestion();
+      }
+    }
+
+    function showDonePanel(reachedGoal) {
+      document.getElementById("dice-panel").classList.add("hidden");
+      document.getElementById("quiz-panel").classList.add("hidden");
+      document.getElementById("done-panel").classList.remove("hidden");
+
+      if (reachedGoal) {
+        document.getElementById("done-emoji").textContent = "🏆";
+        document.getElementById("done-title").textContent = "恭喜你！成功抵達非洲東岸！";
+        document.getElementById("done-desc").textContent = `你用咗 ${state.dayCount} 日從南京航行到非洲東岸（24 / 24 格），順利完成鄭和下西洋之旅！`;
+      } else {
+        document.getElementById("done-emoji").textContent = "🌙";
+        document.getElementById("done-title").textContent = "今日航程完成！";
+        document.getElementById("done-desc").textContent = `今日推進咗 ${state.lastRoll} 格，目前位於第 ${state.pos} / ${TOTAL_STEPS} 格，聽日再繼續向非洲東岸出發！`;
+      }
+    }
+
+    function syncToSheet(statusText) {
+      const el = document.getElementById("sheet-status");
+      if (SCRIPT_URL === "YOUR_GOOGLE_SCRIPT_URL_HERE") {
+        el.textContent = "提示：未填 Google Sheet 網址，進度只儲喺此裝置";
+        return;
+      }
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          classNo: state.classNo,
+          studentName: state.name,
+          score: state.pos,
+          total: TOTAL_STEPS,
+          details: `第${state.dayCount}日 | 骰仔:${state.lastRoll}點 | ${statusText}`
+        })
+      })
+      .then(() => { el.textContent = "✅ 已自動同步至老師進度表！"; })
+      .catch(() => { el.textContent = "⚠️ 暫時未能同步，請截圖交給老師"; });
+    }
+
+    function logout() {
+      document.getElementById("game-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
