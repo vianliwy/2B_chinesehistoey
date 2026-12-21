@@ -126,6 +126,7 @@
     }
     button.btn-secondary:hover { background: var(--celadon); }
 
+    /* 手機畫白板 Icon 區 */
     .draw-box {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -190,6 +191,7 @@
     .avatar-img.sm { width: 44px; height: 44px; }
     .avatar-img.xs { width: 28px; height: 28px; border-radius: 8px; }
 
+    /* 狀態列 */
     .hud {
       display: flex;
       justify-content: space-between;
@@ -213,6 +215,7 @@
     }
     .chip.brass { background: var(--brass-soft); color: #6f4e19; border-color: #e3cfa8; }
 
+    /* 24格地圖 */
     .map-wrap {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -254,25 +257,34 @@
     .cell.goal { border-color: var(--brass); background: var(--brass-soft); color: #5d3f10; font-weight: 700; }
     .cell.current { border: 2px solid var(--porcelain-deep); box-shadow: 0 0 0 3px rgba(31, 78, 104, 0.14); background: #fff; }
 
-    .dice-panel { text-align: center; padding: 16px 0 6px; }
-    .scene { width: 92px; height: 92px; margin: 0 auto 18px; perspective: 420px; }
+    /* 真實 3D 立體骰仔 */
+    .dice-panel { text-align: center; padding: 18px 0 8px; }
+    .scene {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      perspective: 520px;
+    }
     .cube {
       width: 100%;
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(-18deg) rotateY(24deg);
+      transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
-    .cube.rolling { animation: spin3d 0.55s linear infinite; }
+    .cube.rolling {
+      animation: spin3d 0.55s linear infinite;
+    }
     @keyframes spin3d {
-      0% { transform: rotateX(0deg) rotateY(0deg); }
-      50% { transform: rotateX(360deg) rotateY(240deg); }
-      100% { transform: rotateX(720deg) rotateY(540deg); }
+      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      50% { transform: rotateX(360deg) rotateY(270deg) rotateZ(120deg); }
+      100% { transform: rotateX(720deg) rotateY(540deg) rotateZ(240deg); }
     }
     .face {
       position: absolute;
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       background: #fff;
       border: 1.5px solid var(--porcelain);
       border-radius: 16px;
@@ -306,13 +318,14 @@
     .face.f6 .pip:nth-child(4) { grid-area: 2 / 3; }
     .face.f6 .pip:nth-child(5) { grid-area: 3 / 1; }
     .face.f6 .pip:nth-child(6) { grid-area: 3 / 3; }
-    .f1 { transform: rotateY(0deg) translateZ(46px); }
-    .f6 { transform: rotateY(180deg) translateZ(46px); }
-    .f3 { transform: rotateY(90deg) translateZ(46px); }
-    .f4 { transform: rotateY(-90deg) translateZ(46px); }
-    .f5 { transform: rotateX(90deg) translateZ(46px); }
-    .f2 { transform: rotateX(-90deg) translateZ(46px); }
+    .f1 { transform: rotateY(0deg) translateZ(48px); }
+    .f6 { transform: rotateY(180deg) translateZ(48px); }
+    .f3 { transform: rotateY(90deg) translateZ(48px); }
+    .f4 { transform: rotateY(-90deg) translateZ(48px); }
+    .f5 { transform: rotateX(90deg) translateZ(48px); }
+    .f2 { transform: rotateX(-90deg) translateZ(48px); }
 
+    /* 答題 */
     .mode-pill {
       display: inline-block;
       font-size: 0.78rem;
@@ -402,7 +415,7 @@
           </div>
           <div class="hud-metrics">
             <span class="chip" id="hud-pos">0 / 24 格</span>
-            <span class="chip brass" id="hud-today">未搖骰仔</span>
+            <span class="chip brass" id="hud-today">今日未搖骰</span>
           </div>
         </div>
 
@@ -480,7 +493,6 @@
       { id: "q10", q: "宋代海外貿易發達，政府在主要港口設立什麼機構管理市舶稅收？", options: ["市舶司", "軍機處", "中書省", "內閣"], answer: 0, explain: "宋朝在廣州、泉州、明州等地設立市舶司，專責管理海外貿易。" }
     ];
 
-    // 香港時間 (GMT+8) YYYY-MM-DD
     function getHKTDateString() {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Hong_Kong",
@@ -528,15 +540,14 @@
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
       return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
       };
     }
 
     canvas.addEventListener("pointerdown", e => {
+      e.preventDefault();
       drawing = true;
       hasDrawn = true;
       const p = getPos(e);
@@ -548,6 +559,7 @@
     });
     canvas.addEventListener("pointermove", e => {
       if (!drawing) return;
+      e.preventDefault();
       const p = getPos(e);
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
@@ -607,7 +619,7 @@
           classNo, name,
           avatarData: drawnData || defaultStickmanDataURL(),
           pos: 0, dayCount: 0, lastRoll: null,
-          lastPlayDateHKT: null,
+          lastPlayDateHKT: null, lastRollDateHKT: null,
           usedIds: [], todayTarget: 0, todayDone: 0
         };
       }
@@ -618,7 +630,7 @@
       renderHUD();
       renderMap();
 
-      const rolledToday = state.lastPlayDateHKT === todayHKT;
+      const rolledToday = state.lastPlayDateHKT === todayHKT || state.lastRollDateHKT === todayHKT;
 
       if (state.pos >= TOTAL_STEPS) {
         showDonePanel(true, "已抵達終點，無需再搖骰仔。");
@@ -628,9 +640,8 @@
         document.getElementById("done-panel").classList.add("hidden");
         loadNextStepQuestion();
       } else if (rolledToday) {
-        showDonePanel(false, `你今日（${todayHKT} HKT）已經搖過骰仔並完成航程，請於明日 00:00（GMT+8）後再登入。`);
+        showDonePanel(false, `你今日（${todayHKT} HKT）已經搖過骰仔，請於明日 00:00（GMT+8）後再登入。`);
       } else {
-        // 新一日：若上一日有未清嘅 todayTarget 殘留就清零，等今日重新搖骰
         state.todayTarget = 0;
         state.todayDone = 0;
         saveState();
@@ -702,8 +713,8 @@
 
     function rollDailyDice() {
       const todayHKT = getHKTDateString();
-      if (state.lastPlayDateHKT === todayHKT && state.todayTarget > 0) {
-        alert("你今日已經搖過骰仔，請明日 00:00（GMT+8）後再試。");
+      if (state.lastPlayDateHKT === todayHKT || state.lastRollDateHKT === todayHKT) {
+        showDonePanel(false, `你今日（${todayHKT} HKT）已經搖過骰仔，請於明日 00:00（GMT+8）後再登入。`);
         return;
       }
 
@@ -711,25 +722,28 @@
       const cube = document.getElementById("dice-cube");
       const msg = document.getElementById("dice-msg");
       btn.disabled = true;
-      cube.style.transition = "none";
-      cube.classList.add("rolling");
-      msg.textContent = "骰仔轉緊...";
 
       const allowed = calcAllowedRolls();
       const rolled = allowed[Math.floor(Math.random() * allowed.length)];
 
+      // 立即寫死同日已搖骰，防止中途重整再抽
+      state.dayCount++;
+      state.lastRoll = rolled;
+      state.lastPlayDateHKT = todayHKT;
+      state.lastRollDateHKT = todayHKT;
+      state.todayTarget = rolled;
+      state.todayDone = 0;
+      saveState();
+      renderHUD();
+
+      cube.style.transition = "none";
+      cube.classList.add("rolling");
+      msg.textContent = "骰仔轉緊...";
+
       setTimeout(() => {
         cube.classList.remove("rolling");
-        cube.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)";
+        cube.style.transition = "transform 0.95s cubic-bezier(0.2, 0.85, 0.3, 1)";
         cube.style.transform = DICE_ROTATIONS[rolled];
-
-        state.dayCount++;
-        state.lastRoll = rolled;
-        state.lastPlayDateHKT = todayHKT;
-        state.todayTarget = rolled;
-        state.todayDone = 0;
-        saveState();
-        renderHUD();
         msg.textContent = `停喺 ${rolled} 點！今日須答啱 ${rolled} 格。`;
 
         setTimeout(() => {
@@ -737,7 +751,7 @@
           document.getElementById("quiz-panel").classList.remove("hidden");
           loadNextStepQuestion();
         }, 1250);
-      }, 900);
+      }, 950);
     }
 
     function pickUnusedQuestion() {
