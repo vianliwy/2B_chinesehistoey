@@ -126,7 +126,6 @@
     }
     button.btn-secondary:hover { background: var(--celadon); }
 
-    /* 手機畫白板 Icon 區 */
     .draw-box {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -142,113 +141,45 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .draw-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tool-btn {
-      width: auto;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
+    .draw-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-btn { width: auto; padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
     .pen-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #cbd5e1;
-      cursor: pointer;
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer;
     }
     .pen-dot.active { box-shadow: 0 0 0 2px var(--porcelain-deep); }
-    .canvas-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+    .canvas-wrap { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
     canvas#draw-pad {
-      width: 210px;
-      height: 210px;
-      background: #fff;
-      border: 1.5px dashed #9fb6c2;
-      border-radius: 16px;
-      touch-action: none;
-      cursor: crosshair;
+      width: 210px; height: 210px; background: #fff;
+      border: 1.5px dashed #9fb6c2; border-radius: 16px; touch-action: none; cursor: crosshair;
     }
     .saved-preview { text-align: center; min-width: 110px; }
-    .avatar-img {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #c7d4da;
-      background: #fff;
-    }
+    .avatar-img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1.5px solid #c7d4da; background: #fff; }
     .avatar-img.sm { width: 44px; height: 44px; }
     .avatar-img.xs { width: 28px; height: 28px; border-radius: 8px; }
 
-    /* 狀態列 */
     .hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
     }
     .hud-user { display: flex; align-items: center; gap: 12px; }
     .hud-metrics { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--celadon);
-      color: var(--porcelain-deep);
-      border: 1px solid #c9dde3;
+      font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: var(--celadon); color: var(--porcelain-deep); border: 1px solid #c9dde3;
     }
     .chip.brass { background: var(--brass-soft); color: #6f4e19; border-color: #e3cfa8; }
 
-    /* 24格地圖 */
-    .map-wrap {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    .map-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--porcelain-deep);
-      margin-bottom: 8px;
-    }
+    .map-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .map-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; color: var(--porcelain-deep); margin-bottom: 8px; }
     .progress-track { height: 6px; background: #dce6ea; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--porcelain), var(--brass)); transition: width 0.35s ease; }
     .map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     @media (max-width: 560px) { .map-grid { grid-template-columns: repeat(4, 1fr); } }
     .cell {
-      position: relative;
-      min-height: 60px;
-      border-radius: 8px;
-      border: 1px solid #d5e0e5;
-      background: #fff;
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--muted);
+      position: relative; min-height: 60px; border-radius: 8px; border: 1px solid #d5e0e5; background: #fff;
+      padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-size: 0.72rem; color: var(--muted);
     }
     .cell .idx { position: absolute; top: 3px; left: 5px; font-size: 0.64rem; opacity: 0.65; }
     .cell.passed { background: #edf5f7; border-color: #a9c7d1; color: var(--porcelain); }
@@ -257,101 +188,59 @@
     .cell.goal { border-color: var(--brass); background: var(--brass-soft); color: #5d3f10; font-weight: 700; }
     .cell.current { border: 2px solid var(--porcelain-deep); box-shadow: 0 0 0 3px rgba(31, 78, 104, 0.14); background: #fff; }
 
-    /* 真實 3D 立體骰仔 */
     .dice-panel { text-align: center; padding: 18px 0 8px; }
-    .scene {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 20px;
-      perspective: 520px;
-    }
+    .scene { width: 96px; height: 96px; margin: 0 auto 20px; perspective: 520px; }
     .cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(-18deg) rotateY(24deg);
-      transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.3, 1);
+      width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(24deg); transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
-    .cube.rolling {
-      animation: spin3d 0.55s linear infinite;
-    }
+    .cube.rolling { animation: spin3d 0.55s linear infinite; }
     @keyframes spin3d {
       0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
       50% { transform: rotateX(360deg) rotateY(270deg) rotateZ(120deg); }
       100% { transform: rotateX(720deg) rotateY(540deg) rotateZ(240deg); }
     }
     .face {
-      position: absolute;
-      width: 96px;
-      height: 96px;
-      background: #fff;
-      border: 1.5px solid var(--porcelain);
-      border-radius: 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      padding: 12px;
-      place-items: center;
-      box-shadow: inset 0 0 12px rgba(21, 55, 74, 0.08);
-      backface-visibility: hidden;
+      position: absolute; width: 96px; height: 96px; background: #fff; border: 1.5px solid var(--porcelain);
+      border-radius: 16px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      padding: 12px; place-items: center; box-shadow: inset 0 0 12px rgba(21, 55, 74, 0.08); backface-visibility: hidden;
     }
     .pip { width: 12px; height: 12px; border-radius: 50%; background: var(--porcelain-deep); }
     .face.f1 .pip:nth-child(1) { grid-area: 2 / 2; background: var(--brass); width: 15px; height: 15px; }
-    .face.f2 .pip:nth-child(1) { grid-area: 1 / 1; }
-    .face.f2 .pip:nth-child(2) { grid-area: 3 / 3; }
-    .face.f3 .pip:nth-child(1) { grid-area: 1 / 1; }
-    .face.f3 .pip:nth-child(2) { grid-area: 2 / 2; }
-    .face.f3 .pip:nth-child(3) { grid-area: 3 / 3; }
-    .face.f4 .pip:nth-child(1) { grid-area: 1 / 1; }
-    .face.f4 .pip:nth-child(2) { grid-area: 1 / 3; }
-    .face.f4 .pip:nth-child(3) { grid-area: 3 / 1; }
-    .face.f4 .pip:nth-child(4) { grid-area: 3 / 3; }
-    .face.f5 .pip:nth-child(1) { grid-area: 1 / 1; }
-    .face.f5 .pip:nth-child(2) { grid-area: 1 / 3; }
-    .face.f5 .pip:nth-child(3) { grid-area: 2 / 2; }
-    .face.f5 .pip:nth-child(4) { grid-area: 3 / 1; }
-    .face.f5 .pip:nth-child(5) { grid-area: 3 / 3; }
-    .face.f6 .pip:nth-child(1) { grid-area: 1 / 1; }
-    .face.f6 .pip:nth-child(2) { grid-area: 1 / 3; }
-    .face.f6 .pip:nth-child(3) { grid-area: 2 / 1; }
-    .face.f6 .pip:nth-child(4) { grid-area: 2 / 3; }
-    .face.f6 .pip:nth-child(5) { grid-area: 3 / 1; }
-    .face.f6 .pip:nth-child(6) { grid-area: 3 / 3; }
-    .f1 { transform: rotateY(0deg) translateZ(48px); }
-    .f6 { transform: rotateY(180deg) translateZ(48px); }
-    .f3 { transform: rotateY(90deg) translateZ(48px); }
-    .f4 { transform: rotateY(-90deg) translateZ(48px); }
-    .f5 { transform: rotateX(90deg) translateZ(48px); }
-    .f2 { transform: rotateX(-90deg) translateZ(48px); }
+    .face.f2 .pip:nth-child(1) { grid-area: 1 / 1; } .face.f2 .pip:nth-child(2) { grid-area: 3 / 3; }
+    .face.f3 .pip:nth-child(1) { grid-area: 1 / 1; } .face.f3 .pip:nth-child(2) { grid-area: 2 / 2; } .face.f3 .pip:nth-child(3) { grid-area: 3 / 3; }
+    .face.f4 .pip:nth-child(1) { grid-area: 1 / 1; } .face.f4 .pip:nth-child(2) { grid-area: 1 / 3; } .face.f4 .pip:nth-child(3) { grid-area: 3 / 1; } .face.f4 .pip:nth-child(4) { grid-area: 3 / 3; }
+    .face.f5 .pip:nth-child(1) { grid-area: 1 / 1; } .face.f5 .pip:nth-child(2) { grid-area: 1 / 3; } .face.f5 .pip:nth-child(3) { grid-area: 2 / 2; } .face.f5 .pip:nth-child(4) { grid-area: 3 / 1; } .face.f5 .pip:nth-child(5) { grid-area: 3 / 3; }
+    .face.f6 .pip:nth-child(1) { grid-area: 1 / 1; } .face.f6 .pip:nth-child(2) { grid-area: 1 / 3; } .face.f6 .pip:nth-child(3) { grid-area: 2 / 1; } .face.f6 .pip:nth-child(4) { grid-area: 2 / 3; } .face.f6 .pip:nth-child(5) { grid-area: 3 / 1; } .face.f6 .pip:nth-child(6) { grid-area: 3 / 3; }
+    .f1 { transform: rotateY(0deg) translateZ(48px); } .f6 { transform: rotateY(180deg) translateZ(48px); }
+    .f3 { transform: rotateY(90deg) translateZ(48px); } .f4 { transform: rotateY(-90deg) translateZ(48px); }
+    .f5 { transform: rotateX(90deg) translateZ(48px); } .f2 { transform: rotateX(-90deg) translateZ(48px); }
 
-    /* 答題 */
     .mode-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--celadon);
-      color: var(--porcelain-deep);
-      margin-bottom: 12px;
+      display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+      background: var(--celadon); color: var(--porcelain-deep); margin-bottom: 12px;
     }
     .mode-pill.review { background: var(--no-bg); color: var(--no); }
     .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.58; margin-bottom: 16px; }
     .opt-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin-bottom: 10px;
-      font-size: 0.96rem;
-      font-weight: 500;
+      width: 100%; text-align: left; background: var(--paper); color: var(--ink); border: 1px solid #cbd5e1;
+      border-radius: 10px; padding: 13px 16px; margin-bottom: 10px; font-size: 0.96rem; font-weight: 500;
     }
     .opt-btn:hover { border-color: var(--porcelain); background: #fff; }
     .opt-btn.selected { border-color: var(--porcelain-deep); background: var(--celadon); font-weight: 700; }
+
+    /* 排序題 UI */
+    .order-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--paper); border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; margin-bottom: 9px;
+    }
+    .order-label { font-size: 0.94rem; font-weight: 600; }
+    .order-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      width: auto; padding: 6px 10px; font-size: 0.82rem; border-radius: 8px;
+      background: #fff; color: var(--porcelain-deep); border: 1px solid #b8c9d1;
+    }
+
     .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.55; }
     .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #b7e1cb; }
     .feedback.no { background: var(--no-bg); color: var(--no); border: 1px solid #f2c2c2; }
@@ -465,7 +354,7 @@
           <button class="btn-secondary" onclick="logout()">返回首頁（換學生）</button>
         </div>
 
-        <div class="footnote">每日只可搖骰一次（香港時間 GMT+8 00:00 重置）；進度與手繪造型按「學號 + 姓名」保存。</div>
+        <div class="footnote">每日只可搖骰一次（香港時間 GMT+8 00:00 重置）；支援選擇、填充與排序題。</div>
       </div>
     </section>
   </div>
@@ -481,43 +370,71 @@
     };
 
     const questionPool = [
-      { id: "q1", q: "鄭和下西洋最遠曾到達以下哪個地區？", options: ["美洲東岸", "非洲東岸", "歐洲地中海", "澳洲"], answer: 1, explain: "鄭和七次下西洋，最遠到達紅海沿岸及非洲東岸一帶。" },
-      { id: "q2", q: "鄭和下西洋的出發起點通常是哪裡附近？", options: ["北京", "西安", "南京（劉家港）", "廣州"], answer: 2, explain: "鄭和船隊於南京建造寶船，並從南京附近的劉家港出海。" },
-      { id: "q3", q: "明初派鄭和下西洋的皇帝是哪一位？", options: ["明太祖朱元璋", "明成祖朱棣", "明仁宗", "明神宗"], answer: 1, explain: "明成祖朱棣派鄭和七次下西洋（最後一次在明宣宗時進行）。" },
-      { id: "q4", q: "北宋初年，宋太祖為解決藩鎮割據，推行哪項基本國策？", options: ["重武輕文", "強幹弱枝", "閉關鎖國", "和親政策"], answer: 1, explain: "宋太祖推行「強幹弱枝」，將兵權、政權及財權收歸中央。" },
-      { id: "q5", q: "北宋「王安石變法」中，哪項措施旨在青黃不接時貸款給農民？", options: ["保甲法", "青苗法", "保馬法", "科舉改革"], answer: 1, explain: "青苗法由政府在春夏青黃不接時貸款給農民，秋收後連本帶利歸還。" },
-      { id: "q6", q: "元朝在地方推行哪種行政制度，成為後世中國「省制」的開端？", options: ["郡縣制", "分封制", "行省制", "察舉制"], answer: 2, explain: "元朝設立行中書省（簡稱行省），影響了後世的省份劃分。" },
-      { id: "q7", q: "明太祖朱元璋借哪宗案件廢除了自秦漢以來的「丞相」制度？", options: ["胡惟庸案", "文字獄", "靖難之役", "土木之變"], answer: 0, explain: "明太祖借胡惟庸案廢除丞相制度，權分六部，直接對皇帝負責。" },
-      { id: "q8", q: "明成祖朱棣在位時，將都城從南京遷往哪一個城市？", options: ["開封", "洛陽", "北京", "長安"], answer: 2, explain: "明成祖為加強對北方邊境的防禦及鞏固統治，於 1421 年遷都北京。" },
-      { id: "q9", q: "南宋與金訂立《紹興和議》後，雙方以哪一條線作為分界？", options: ["黃河至長江", "淮河至大散關", "長城", "珠江"], answer: 1, explain: "《紹興和議》規定南宋向金稱臣納貢，雙方以淮河至大散關為界。" },
-      { id: "q10", q: "宋代海外貿易發達，政府在主要港口設立什麼機構管理市舶稅收？", options: ["市舶司", "軍機處", "中書省", "內閣"], answer: 0, explain: "宋朝在廣州、泉州、明州等地設立市舶司，專責管理海外貿易。" }
+      { id: "q1", type: "mcq", q: "蒙古軍隊在三次西征期間，分別在不同地區建立了四個汗國。以下哪一個「不是」屬於這四大汗國？", options: ["察合台汗國", "伊利汗國", "欽察汗國", "吐蕃汗國"], answer: 3, explain: "四大汗國不包括吐蕃汗國。" },
+      { id: "q2", type: "mcq", q: "忽必烈定都大都（今北京）並改國號為「大元」後，重用西藏高僧八思巴為國師。這主要反映了元朝對哪一宗教的態度？", options: ["獨尊道教", "厚待藏傳佛教（喇嘛教）", "全面禁止佛教傳入中原", "強迫全國改信基督教"], answer: 1, explain: "元朝尊崇藏傳佛教（喇嘛教），封八思巴為國師。" },
+      { id: "q3", type: "mcq", q: "元朝在法律待遇上對四等人有明顯差異。若一名漢人與一名蒙古人發生爭執並被對方毆打，按元律規定應如何處理？", options: ["漢人可以正當防衛並反擊", "漢人不得還手，只能向官府申訴", "雙方各打五十大板", "蒙古人須立刻流放邊疆"], answer: 1, explain: "元代四等人制下，漢人受毆打時不得還手，只能向官府申訴。" },
+      { id: "q4", type: "mcq", q: "元末政治腐敗、民不聊生，朱元璋早年家境貧寒，曾當過甚麼乞食？", options: ["戲子", "孤兒", "道士", "和尚"], answer: 3, explain: "朱元璋早年曾入皇覺寺當和尚，後外出雲遊乞食。" },
+      { id: "q5", type: "mcq", q: "朱元璋早年投靠哪一支反元勢力，逐步建立起自己的根據地？", options: ["張獻忠的大西軍", "李自成的大順軍", "紅巾軍將領郭子興", "吳三桂的山海關守軍"], answer: 2, explain: "朱元璋早年投靠紅巾軍將領郭子興。" },
+      { id: "q6", type: "mcq", q: "明太祖以胡惟庸「謀反」為藉口，廢除了延續千餘年的中書省與宰相制度，令六部直接聽命於皇帝。這項改革帶來的最大負面影響是什麼？", options: ["皇帝政務暴增，凡事需親自處理，極為勞累", "六部官員集體辭職，政府癱瘓", "地方行省趁機獨立割據", "宰相權力反而變得更大"], answer: 0, explain: "廢除丞相後，政務集中於皇帝一身，工作極為繁重。" },
+      { id: "q7", type: "mcq", q: "明成祖繼位後設立「內閣」，挑選大學士協助處理政務。以下哪一項最準確描述明初內閣大學士的職權？", options: ["擁有最終決策權，可否定皇帝旨意", "負責掌管地方司法與刑獄", "專門負責統率京城衛隊與邊防大軍", "僅屬皇帝顧問，負責協助審閱奏章及草擬意見"], answer: 3, explain: "明初內閣大學士為皇帝顧問，協助票擬，並無正式宰相決策權。" },
+      { id: "q8", type: "mcq", q: "明代營建北京城時，朝廷從各地徵調百萬民伕與大量木材石料，並以哪一座城市的皇宮作為藍本興建？", options: ["西安（長安）", "洛陽", "南京", "開封"], answer: 2, explain: "北京皇宮主要以南京皇宮為藍本營建。" },
+      { id: "q9", type: "mcq", q: "明代北京城在城市規劃上有一條貫通南北的線，主要目的是為了突出甚麼？", options: ["以中軸線為中心的布局", "商業市集的繁華", "方便外國使節自由居住", "避開黃河氾濫的威脅"], answer: 0, explain: "北京城以南北中軸線為中心，體現皇權秩序。" },
+      { id: "q10", type: "mcq", q: "鄭和下西洋有何影響？", options: ["增加來華人口", "鄭和廣結善緣", "擴大明朝版圖", "明朝國威遠播"], answer: 3, explain: "鄭和下西洋促進朝貢與中外交流，使明朝國威遠播。" },
+      { id: "q11", type: "mcq", q: "明代中後期部分皇帝昏庸怠政，讓由誰代為「批紅」，導致他們得以操縱朝政？", options: ["錦衣衛", "司禮監太監", "內閣", "翰林院"], answer: 1, explain: "司禮監太監掌批紅之權，若皇帝怠政便易專權。" },
+      { id: "q12", type: "mcq", q: "明英宗在位時，哪一位宦官慫恿皇帝親征瓦剌，結果明軍在土木堡慘敗，皇帝本人更被俘虜？", options: ["王振", "汪直", "劉瑾", "魏忠賢"], answer: 0, explain: "土木堡之變與宦官王振慫恿明英宗親征有關。" },
+      { id: "q13", type: "mcq", q: "後金（滿洲）興起後對明朝構成嚴重威脅。皇太極繼位後改族名為「滿洲」，他亦透過什麼計謀令明思宗自毀長城、處死遼東名將袁崇煥？", options: ["連環計", "反間計", "空城計", "苦肉計"], answer: 1, explain: "皇太極施反間計，令明思宗誤信袁崇煥通敵而將其處死。" },
+      { id: "q14", type: "mcq", q: "明末陝北連年災荒，加上政府裁減驛站與軍餉不足，爆發大規模民變。1644年攻佔北京、令明思宗自縊的民變領袖是誰？", options: ["張獻忠", "李自成", "韓山童", "吳三桂"], answer: 1, explain: "李自成率農民軍於 1644 年攻入北京，崇禎帝自縊。" },
+      { id: "q15", type: "order", q: "蒙古崛起與元朝建立：請按先後次序排列以下事件。", items: [
+        { key: "a", text: "(a) 忽必烈改國號為「大元」，定都大都" },
+        { key: "b", text: "(b) 鐵木真統一蒙古各部，被尊為「成吉思汗」" },
+        { key: "c", text: "(c) 蒙古發動三次西征，建立四大汗國" }
+      ], answerOrder: ["b", "c", "a"], explain: "正確次序：(b) → (c) → (a)。" },
+      { id: "q16", type: "mcq", q: "下列哪一項最準確地從「地理形勢」與「邊防軍事」兩方面，說明明成祖遷都北京的原因？", options: ["北京位於江南水網中心，利於徵收漕糧，並可藉長江天險防禦後金南下", "北京位於華北平原，兼具大運河北端樞紐與天然屏障之利，且可「天子守邊」震懾漠北蒙古", "北京靠近黃河入海口，利於鄭和船隊出發，並可防止倭寇登陸華北", "北京地勢平坦無險可守，利於朝廷與蒙古各部簽訂和約及開展互市"], answer: 1, explain: "北京兼顧漕運北端樞紐與北方邊防，「天子守邊」。" },
+      { id: "q17", type: "mcq", q: "在明代中後期奏章傳遞制度下，下列哪些原因使宦官得以藉此操縱朝政？(1)司禮監處中間關卡 (2)皇帝怠政放任批紅或竄改 (3)打擊異己、架空內閣六部 (4)明太祖明文賦予罷免皇帝權力", options: ["只有 1、2、4", "只有 2、3、4", "只有 1、2、3", "只有 1、3、4"], answer: 2, explain: "第 4 項錯誤，明太祖並無賦予太監罷免皇帝的權力。" },
+      { id: "q18", type: "order", q: "明代中後期奏章傳遞步驟：請按先後次序排列。", items: [
+        { key: "a", text: "(a) 皇帝閱覽及批答奏章" },
+        { key: "b", text: "(b) 六部／大臣呈交奏章予內閣（草擬「票擬」）" },
+        { key: "c", text: "(c) 司禮監太監將已批答的奏章發還／轉交有關部門執行" },
+        { key: "d", text: "(d) 司禮監太監接收並轉呈奏章予皇帝" }
+      ], answerOrder: ["b", "d", "a", "c"], explain: "正確次序：(b) → (d) → (a) → (c)。" },
+      { id: "q19", type: "fill", q: "元世祖忽必烈尊崇的藏傳佛教高僧、獲封為國師的是？", answers: ["八思巴"], explain: "正確答案：八思巴。" },
+      { id: "q20", type: "fill", q: "明太祖駕崩後繼承皇位、並推行削藩政策的是？", answers: ["明惠帝", "惠帝", "建文帝", "朱允炆"], explain: "正確答案：明惠帝（亦稱建文帝／朱允炆）。" },
+      { id: "q21", type: "fill", q: "燕王朱棣起兵奪位的皇室內戰，史稱？", answers: ["靖難之變", "靖難之役"], explain: "正確答案：靖難之變。" },
+      { id: "q22", type: "fill", q: "明末山海關守將＿＿＿開關引清兵入關。", answers: ["吳三桂"], explain: "正確答案：吳三桂。" },
+      { id: "q23", type: "mcq", q: "下列哪一項不是明末民變發生的背景？", options: ["連年發生災荒", "政府裁減大量驛站", "滿洲主動撤出關外", "長期拖欠邊防軍糧餉"], answer: 2, explain: "滿洲並無主動撤出關外，反而持續進逼明朝。" },
+      { id: "q24", type: "order", q: "滿洲與後金／清初演變：請按先後次序排列。", items: [
+        { key: "a", text: "(a) 皇太極改族名為「滿洲」，其後改國號為「清」" },
+        { key: "b", text: "(b) 努爾哈赤統一女真各部，建立「後金」" },
+        { key: "c", text: "(c) 吳三桂引清兵入關，清朝逐步入主中原" }
+      ], answerOrder: ["b", "a", "c"], explain: "正確次序：(b) → (a) → (c)。" },
+      { id: "q25", type: "mcq", q: "下列哪一組人物與事蹟配對正確？", options: ["張獻忠 — 明末民變領袖，自稱「大西國王」", "郭子興 — 明末東北守將，因反間計被殺", "韓山童 — 統領西廠殘害忠良的宦官", "袁崇煥 — 白蓮教領袖，煽動民眾抗元"], answer: 0, explain: "張獻忠於四川建立大西政權，自稱大西國王。" },
+      { id: "q26", type: "mcq", q: "下列哪些敘述符合晚明「東林黨爭」及當時政局？(1)東林書院講學議政 (2)黨爭與宦官專權削弱抗敵 (3)皇太極藉反間計打擊邊將 (4)東林黨人與魏忠賢合作平定李自成", options: ["只有 1、2、4", "只有 1、2、3", "只有 2、3、4", "只有 1、3、4"], answer: 1, explain: "東林黨人與魏忠賢屬對立一方，並非合作。" },
+      { id: "q27", type: "fill", q: "明成祖在錦衣衛基礎上增設、由親信宦官主持的特務機構是？", answers: ["東廠"], explain: "正確答案：東廠。" },
+      { id: "q28", type: "order", q: "明代中央決策與行政運作演變：請按先後次序排列。", items: [
+        { key: "a", text: "(a) 廢除中書省與宰相，六部直屬皇帝" },
+        { key: "b", text: "(b) 設立內閣，大學士協助草擬處理意見" },
+        { key: "c", text: "(c) 司禮監太監在部分昏庸君主縱容下代為「批紅」" }
+      ], answerOrder: ["a", "b", "c"], explain: "正確次序：(a) → (b) → (c)。" },
+      { id: "q29", type: "mcq", q: "下列哪一項最能說明「票擬」與「批紅」在明代中後期政治運作中的分工？", options: ["票擬由皇帝親筆寫定，批紅由布政使執行", "票擬是內閣擬定處理建議，批紅是皇帝或司禮監作最終硃筆批示", "票擬指科舉放榜名單，批紅指邊防軍餉發放", "票擬與批紅皆由六部尚書聯署，毋須經皇宮"], answer: 1, explain: "內閣負責票擬，皇帝或司禮監負責批紅。" },
+      { id: "q30", type: "mcq", q: "下列哪一項不是明成祖以北京為首都的地理優勢？", options: ["北靠燕山、東臨渤海，兼具天然防禦屏障", "處於大運河北端終點，利於漕糧北運銜接", "坐落於長江下游三角洲，水網密集且可自給自足", "位於華北平原北部，便於掌控北方邊防要地"], answer: 2, explain: "長江下游三角洲在南方，並非北京所在位置。" },
+      { id: "q31", type: "mcq", q: "下列哪一項不是明成祖遷都北京後，在邊境防禦方面的優勢？", options: ["實行「天子守邊」，皇帝可就近坐鎮並震懾漠北蒙古餘部", "鄰近北方邊塞與防線，縮短調兵馳援及通報軍情的時間", "配合長城與京師駐軍形成縱深防禦，拱衛京畿安全", "可藉渤海與長江天險形成雙重封鎖，令北方騎兵完全無法渡江"], answer: 3, explain: "北方騎兵主要威脅華北與長城防線，長江並非京師北防屏障。" }
     ];
 
     function getHKTDateString() {
       return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Hong_Kong",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
+        timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit"
       }).format(new Date());
     }
 
     const canvas = document.getElementById("draw-pad");
     const ctx = canvas.getContext("2d");
-    let penColor = "#15374a";
-    let drawing = false;
-    let hasDrawn = false;
+    let penColor = "#15374a", drawing = false, hasDrawn = false;
 
     function defaultStickmanDataURL() {
-      const c = document.createElement("canvas");
-      c.width = 210; c.height = 210;
+      const c = document.createElement("canvas"); c.width = 210; c.height = 210;
       const g = c.getContext("2d");
-      g.fillStyle = "#ffffff";
-      g.fillRect(0, 0, 210, 210);
-      g.strokeStyle = "#15374a";
-      g.lineWidth = 7;
-      g.lineCap = "round";
-      g.lineJoin = "round";
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, 210, 210);
+      g.strokeStyle = "#15374a"; g.lineWidth = 7; g.lineCap = "round"; g.lineJoin = "round";
       g.beginPath(); g.arc(105, 58, 22, 0, Math.PI * 2); g.stroke();
       g.beginPath(); g.moveTo(105, 80); g.lineTo(105, 138); g.stroke();
       g.beginPath(); g.moveTo(68, 106); g.lineTo(142, 106); g.stroke();
@@ -525,11 +442,7 @@
       return c.toDataURL("image/png");
     }
 
-    function clearPad() {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      hasDrawn = false;
-    }
+    function clearPad() { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); hasDrawn = false; }
     clearPad();
 
     function setPen(color, el) {
@@ -540,65 +453,30 @@
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
-      return {
-        x: (e.clientX - rect.left) * (canvas.width / rect.width),
-        y: (e.clientY - rect.top) * (canvas.height / rect.height)
-      };
+      return { x: (e.clientX - rect.left) * (canvas.width / rect.width), y: (e.clientY - rect.top) * (canvas.height / rect.height) };
     }
 
-    canvas.addEventListener("pointerdown", e => {
-      e.preventDefault();
-      drawing = true;
-      hasDrawn = true;
-      const p = getPos(e);
-      ctx.strokeStyle = penColor;
-      ctx.lineWidth = 6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    });
-    canvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
-      e.preventDefault();
-      const p = getPos(e);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    });
+    canvas.addEventListener("pointerdown", e => { e.preventDefault(); drawing = true; hasDrawn = true; const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener("pointermove", e => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
     window.addEventListener("pointerup", () => { drawing = false; });
 
-    function normalizeKey(classNo, name) {
-      return `zhenghe_s2_${classNo.trim().toLowerCase()}_${name.trim().replace(/\s+/g, "")}`;
-    }
+    function normalizeKey(classNo, name) { return `zhenghe_s2_${classNo.trim().toLowerCase()}_${name.trim().replace(/\s+/g, "")}`; }
 
     function previewStudentAvatar() {
       const classNo = document.getElementById("classNo").value;
       const name = document.getElementById("studentName").value;
       const img = document.getElementById("saved-avatar-preview");
       const note = document.getElementById("saved-avatar-note");
-      if (!classNo.trim() || !name.trim()) {
-        img.src = defaultStickmanDataURL();
-        note.textContent = "輸入學號與姓名可載入";
-        return;
-      }
+      if (!classNo.trim() || !name.trim()) { img.src = defaultStickmanDataURL(); note.textContent = "輸入學號與姓名可載入"; return; }
       const saved = localStorage.getItem(normalizeKey(classNo, name));
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        img.src = parsed.avatarData || defaultStickmanDataURL();
-        note.textContent = `已載入（第 ${parsed.pos || 0}/24 格）`;
-      } else {
-        img.src = defaultStickmanDataURL();
-        note.textContent = "新紀錄（可用白板畫造型）";
-      }
+      if (saved) { const parsed = JSON.parse(saved); img.src = parsed.avatarData || defaultStickmanDataURL(); note.textContent = `已載入（第 ${parsed.pos || 0}/24 格）`; }
+      else { img.src = defaultStickmanDataURL(); note.textContent = "新紀錄（可用白板畫造型）"; }
     }
     previewStudentAvatar();
 
-    let currentKey = "";
-    let state = null;
-    let currentQuestion = null;
-    let selectedOpt = null;
-    let inMistakeReview = false;
-    let currentStepMistakes = [];
-    let pendingWrongQueue = [];
+    let currentKey = "", state = null, currentQuestion = null;
+    let selectedOpt = null, orderList = [], inMistakeReview = false;
+    let currentStepMistakes = [], pendingWrongQueue = [];
 
     function enterGame() {
       const classNo = document.getElementById("classNo").value.trim();
@@ -615,26 +493,17 @@
         if (drawnData) state.avatarData = drawnData;
         else if (!state.avatarData) state.avatarData = defaultStickmanDataURL();
       } else {
-        state = {
-          classNo, name,
-          avatarData: drawnData || defaultStickmanDataURL(),
-          pos: 0, dayCount: 0, lastRoll: null,
-          lastPlayDateHKT: null, lastRollDateHKT: null,
-          usedIds: [], todayTarget: 0, todayDone: 0
-        };
+        state = { classNo, name, avatarData: drawnData || defaultStickmanDataURL(), pos: 0, dayCount: 0, lastRoll: null, lastPlayDateHKT: null, lastRollDateHKT: null, usedIds: [], todayTarget: 0, todayDone: 0 };
       }
       saveState();
 
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("game-screen").classList.remove("hidden");
-      renderHUD();
-      renderMap();
+      renderHUD(); renderMap();
 
       const rolledToday = state.lastPlayDateHKT === todayHKT || state.lastRollDateHKT === todayHKT;
-
-      if (state.pos >= TOTAL_STEPS) {
-        showDonePanel(true, "已抵達終點，無需再搖骰仔。");
-      } else if (rolledToday && state.todayTarget > 0 && state.todayDone < state.todayTarget) {
+      if (state.pos >= TOTAL_STEPS) showDonePanel(true, "已抵達終點，無需再搖骰仔。");
+      else if (rolledToday && state.todayTarget > 0 && state.todayDone < state.todayTarget) {
         document.getElementById("dice-panel").classList.add("hidden");
         document.getElementById("quiz-panel").classList.remove("hidden");
         document.getElementById("done-panel").classList.add("hidden");
@@ -642,9 +511,7 @@
       } else if (rolledToday) {
         showDonePanel(false, `你今日（${todayHKT} HKT）已經搖過骰仔，請於明日 00:00（GMT+8）後再登入。`);
       } else {
-        state.todayTarget = 0;
-        state.todayDone = 0;
-        saveState();
+        state.todayTarget = 0; state.todayDone = 0; saveState();
         document.getElementById("dice-panel").classList.remove("hidden");
         document.getElementById("quiz-panel").classList.add("hidden");
         document.getElementById("done-panel").classList.add("hidden");
@@ -653,9 +520,7 @@
       }
     }
 
-    function saveState() {
-      if (currentKey && state) localStorage.setItem(currentKey, JSON.stringify(state));
-    }
+    function saveState() { if (currentKey && state) localStorage.setItem(currentKey, JSON.stringify(state)); }
 
     function renderHUD() {
       document.getElementById("hud-avatar").src = state.avatarData;
@@ -669,16 +534,12 @@
     }
 
     function renderMap() {
-      const grid = document.getElementById("map-grid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("map-grid"); grid.innerHTML = "";
       for (let i = 0; i <= TOTAL_STEPS; i++) {
         const cell = document.createElement("div");
         let cls = "cell";
-        if (i === 0) cls += " start";
-        else if (i === TOTAL_STEPS) cls += " goal";
-        else if (LANDMARKS[i]) cls += " landmark";
-        if (i < state.pos) cls += " passed";
-        if (i === state.pos) cls += " current";
+        if (i === 0) cls += " start"; else if (i === TOTAL_STEPS) cls += " goal"; else if (LANDMARKS[i]) cls += " landmark";
+        if (i < state.pos) cls += " passed"; if (i === state.pos) cls += " current";
         cell.className = cls;
         const name = LANDMARKS[i] || "";
         const marker = i === state.pos ? `<img class="avatar-img xs" src="${state.avatarData}" alt="位置" />` : "";
@@ -702,55 +563,24 @@
       return candidates;
     }
 
-    const DICE_ROTATIONS = {
-      1: "rotateX(0deg) rotateY(0deg)",
-      2: "rotateX(90deg) rotateY(0deg)",
-      3: "rotateX(0deg) rotateY(-90deg)",
-      4: "rotateX(0deg) rotateY(90deg)",
-      5: "rotateX(-90deg) rotateY(0deg)",
-      6: "rotateX(0deg) rotateY(180deg)"
-    };
+    const DICE_ROTATIONS = { 1: "rotateX(0deg) rotateY(0deg)", 2: "rotateX(90deg) rotateY(0deg)", 3: "rotateX(0deg) rotateY(-90deg)", 4: "rotateX(0deg) rotateY(90deg)", 5: "rotateX(-90deg) rotateY(0deg)", 6: "rotateX(0deg) rotateY(180deg)" };
 
     function rollDailyDice() {
       const todayHKT = getHKTDateString();
       if (state.lastPlayDateHKT === todayHKT || state.lastRollDateHKT === todayHKT) {
-        showDonePanel(false, `你今日（${todayHKT} HKT）已經搖過骰仔，請於明日 00:00（GMT+8）後再登入。`);
-        return;
+        showDonePanel(false, `你今日（${todayHKT} HKT）已經搖過骰仔，請於明日 00:00（GMT+8）後再登入。`); return;
       }
-
-      const btn = document.getElementById("roll-btn");
-      const cube = document.getElementById("dice-cube");
-      const msg = document.getElementById("dice-msg");
+      const btn = document.getElementById("roll-btn"), cube = document.getElementById("dice-cube"), msg = document.getElementById("dice-msg");
       btn.disabled = true;
-
       const allowed = calcAllowedRolls();
       const rolled = allowed[Math.floor(Math.random() * allowed.length)];
-
-      // 立即寫死同日已搖骰，防止中途重整再抽
-      state.dayCount++;
-      state.lastRoll = rolled;
-      state.lastPlayDateHKT = todayHKT;
-      state.lastRollDateHKT = todayHKT;
-      state.todayTarget = rolled;
-      state.todayDone = 0;
-      saveState();
-      renderHUD();
-
-      cube.style.transition = "none";
-      cube.classList.add("rolling");
-      msg.textContent = "骰仔轉緊...";
-
+      state.dayCount++; state.lastRoll = rolled; state.lastPlayDateHKT = todayHKT; state.lastRollDateHKT = todayHKT;
+      state.todayTarget = rolled; state.todayDone = 0; saveState(); renderHUD();
+      cube.style.transition = "none"; cube.classList.add("rolling"); msg.textContent = "骰仔轉緊...";
       setTimeout(() => {
-        cube.classList.remove("rolling");
-        cube.style.transition = "transform 0.95s cubic-bezier(0.2, 0.85, 0.3, 1)";
-        cube.style.transform = DICE_ROTATIONS[rolled];
-        msg.textContent = `停喺 ${rolled} 點！今日須答啱 ${rolled} 格。`;
-
-        setTimeout(() => {
-          document.getElementById("dice-panel").classList.add("hidden");
-          document.getElementById("quiz-panel").classList.remove("hidden");
-          loadNextStepQuestion();
-        }, 1250);
+        cube.classList.remove("rolling"); cube.style.transition = "transform 0.95s cubic-bezier(0.2, 0.85, 0.3, 1)";
+        cube.style.transform = DICE_ROTATIONS[rolled]; msg.textContent = `停喺 ${rolled} 點！今日須答啱 ${rolled} 格。`;
+        setTimeout(() => { document.getElementById("dice-panel").classList.add("hidden"); document.getElementById("quiz-panel").classList.remove("hidden"); loadNextStepQuestion(); }, 1250);
       }, 950);
     }
 
@@ -758,9 +588,28 @@
       let avail = questionPool.filter(q => !state.usedIds.includes(q.id));
       if (avail.length === 0) { state.usedIds = []; avail = [...questionPool]; }
       const chosen = avail[Math.floor(Math.random() * avail.length)];
-      state.usedIds.push(chosen.id);
-      saveState();
-      return chosen;
+      state.usedIds.push(chosen.id); saveState(); return chosen;
+    }
+
+    function renderOrderList() {
+      const box = document.getElementById("options-box"); box.innerHTML = "";
+      orderList.forEach((item, idx) => {
+        const row = document.createElement("div"); row.className = "order-item";
+        row.innerHTML = `
+          <div class="order-label">${idx + 1}. ${item.text}</div>
+          <div class="order-actions">
+            <button type="button" class="mini-btn" onclick="moveOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>上</button>
+            <button type="button" class="mini-btn" onclick="moveOrder(${idx}, 1)" ${idx === orderList.length - 1 ? "disabled" : ""}>下</button>
+          </div>`;
+        box.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= orderList.length) return;
+      [orderList[idx], orderList[target]] = [orderList[target], orderList[idx]];
+      renderOrderList();
     }
 
     function loadNextStepQuestion() {
@@ -768,74 +617,80 @@
       document.getElementById("feedback").classList.add("hidden");
       document.getElementById("next-btn").classList.add("hidden");
       const submitBtn = document.getElementById("submit-ans-btn");
-      submitBtn.classList.remove("hidden");
-      submitBtn.disabled = true;
+      submitBtn.classList.remove("hidden"); submitBtn.disabled = true;
 
       const pill = document.getElementById("mode-pill");
       if (pendingWrongQueue.length > 0) {
-        inMistakeReview = true;
-        currentQuestion = pendingWrongQueue[0];
-        pill.className = "mode-pill review";
-        pill.textContent = `錯題簿重溫 · 餘 ${pendingWrongQueue.length} 題`;
+        inMistakeReview = true; currentQuestion = pendingWrongQueue[0];
+        pill.className = "mode-pill review"; pill.textContent = `錯題簿重溫 · 餘 ${pendingWrongQueue.length} 題`;
       } else {
-        inMistakeReview = false;
-        currentQuestion = pickUnusedQuestion();
-        pill.className = "mode-pill";
-        pill.textContent = `推進第 ${state.pos + 1} 格 · 今日 ${state.todayDone + 1} / ${state.todayTarget}`;
+        inMistakeReview = false; currentQuestion = pickUnusedQuestion();
+        pill.className = "mode-pill"; pill.textContent = `推進第 ${state.pos + 1} 格 · 今日 ${state.todayDone + 1} / ${state.todayTarget}`;
       }
 
       document.getElementById("q-text").textContent = currentQuestion.q;
-      const box = document.getElementById("options-box");
-      box.innerHTML = "";
-      const labels = ["A", "B", "C", "D"];
-      currentQuestion.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = `${labels[i]}. ${opt}`;
-        btn.onclick = () => {
-          document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          selectedOpt = i;
-          submitBtn.disabled = false;
-        };
-        box.appendChild(btn);
-      });
+      const box = document.getElementById("options-box"); box.innerHTML = "";
+
+      if (currentQuestion.type === "mcq") {
+        const labels = ["A", "B", "C", "D"];
+        currentQuestion.options.forEach((opt, i) => {
+          const btn = document.createElement("button"); btn.className = "opt-btn"; btn.textContent = `${labels[i]}. ${opt}`;
+          btn.onclick = () => { document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected")); btn.classList.add("selected"); selectedOpt = i; submitBtn.disabled = false; };
+          box.appendChild(btn);
+        });
+      } else if (currentQuestion.type === "fill") {
+        const input = document.createElement("input"); input.type = "text"; input.id = "fill-input"; input.placeholder = "請輸入答案";
+        input.oninput = () => { submitBtn.disabled = !input.value.trim(); };
+        box.appendChild(input);
+      } else if (currentQuestion.type === "order") {
+        orderList = [...currentQuestion.items].sort(() => Math.random() - 0.5);
+        renderOrderList();
+        submitBtn.disabled = false;
+      }
+    }
+
+    function checkQuestionCorrect(q) {
+      if (q.type === "mcq") return selectedOpt === q.answer;
+      if (q.type === "fill") {
+        const val = (document.getElementById("fill-input")?.value || "").trim().replace(/\s+/g, "");
+        return q.answers.some(ans => ans.replace(/\s+/g, "") === val);
+      }
+      if (q.type === "order") {
+        const currentKeys = orderList.map(x => x.key);
+        return JSON.stringify(currentKeys) === JSON.stringify(q.answerOrder);
+      }
+      return false;
+    }
+
+    function formatCorrectAnswer(q) {
+      if (q.type === "mcq") return ["A", "B", "C", "D"][q.answer];
+      if (q.type === "fill") return q.answers[0];
+      if (q.type === "order") return q.answerOrder.map(k => `(${k})`).join(" → ");
+      return "";
     }
 
     function submitAnswer() {
-      const submitBtn = document.getElementById("submit-ans-btn");
-      const fb = document.getElementById("feedback");
-      const nextBtn = document.getElementById("next-btn");
-      const labels = ["A", "B", "C", "D"];
-      const isRight = selectedOpt === currentQuestion.answer;
-
-      submitBtn.classList.add("hidden");
-      fb.classList.remove("hidden");
-      nextBtn.classList.remove("hidden");
-      document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      const submitBtn = document.getElementById("submit-ans-btn"), fb = document.getElementById("feedback"), nextBtn = document.getElementById("next-btn");
+      const isRight = checkQuestionCorrect(currentQuestion);
+      submitBtn.classList.add("hidden"); fb.classList.remove("hidden"); nextBtn.classList.remove("hidden");
+      document.querySelectorAll(".opt-btn, .mini-btn, #fill-input").forEach(el => el.disabled = true);
 
       if (inMistakeReview) {
         if (isRight) {
-          pendingWrongQueue.shift();
-          fb.className = "feedback ok";
+          pendingWrongQueue.shift(); fb.className = "feedback ok";
           fb.innerHTML = `<strong>重溫正確。</strong>${currentQuestion.explain}`;
           nextBtn.textContent = pendingWrongQueue.length > 0 ? "下一題錯題" : "完成錯題簿，繼續航行";
         } else {
           fb.className = "feedback no";
-          fb.innerHTML = `<strong>仍未正確。</strong>答案為 ${labels[currentQuestion.answer]}。${currentQuestion.explain}`;
+          fb.innerHTML = `<strong>仍未正確。</strong>參考答案：${formatCorrectAnswer(currentQuestion)}。${currentQuestion.explain}`;
           nextBtn.textContent = "再答一次此題";
         }
       } else {
         if (isRight) {
-          state.pos = Math.min(TOTAL_STEPS, state.pos + 1);
-          state.todayDone++;
-          saveState();
-          renderHUD();
-          renderMap();
+          state.pos = Math.min(TOTAL_STEPS, state.pos + 1); state.todayDone++; saveState(); renderHUD(); renderMap();
           fb.className = "feedback ok";
           if (currentStepMistakes.length > 0) {
-            pendingWrongQueue = [...currentStepMistakes];
-            currentStepMistakes = [];
+            pendingWrongQueue = [...currentStepMistakes]; currentStepMistakes = [];
             fb.innerHTML = `<strong>答對，前進 1 格。</strong>${currentQuestion.explain}<br>請先完成剛才答錯的 ${pendingWrongQueue.length} 題錯題簿。`;
             nextBtn.textContent = "進入錯題簿";
           } else {
@@ -843,9 +698,8 @@
             nextBtn.textContent = (state.pos >= TOTAL_STEPS || state.todayDone >= state.todayTarget) ? "完成今日航程" : "下一格";
           }
         } else {
-          currentStepMistakes.push(currentQuestion);
-          fb.className = "feedback no";
-          fb.innerHTML = `<strong>答錯，暫不前進。</strong>答案為 ${labels[currentQuestion.answer]}。${currentQuestion.explain}<br>將先抽新題目，答對後須重溫此題。`;
+          currentStepMistakes.push(currentQuestion); fb.className = "feedback no";
+          fb.innerHTML = `<strong>答錯，暫不前進。</strong>參考答案：${formatCorrectAnswer(currentQuestion)}。${currentQuestion.explain}<br>將先抽新題目，答對後須重溫此題。`;
           nextBtn.textContent = "抽取新題目";
         }
       }
@@ -853,22 +707,13 @@
 
     function nextAction() {
       if (pendingWrongQueue.length > 0) loadNextStepQuestion();
-      else if (state.pos >= TOTAL_STEPS) {
-        showDonePanel(true, `共耗時 ${state.dayCount} 日完成 24 格航行。`);
-        syncToSheet("抵達終點(非洲東岸)");
-      } else if (state.todayDone >= state.todayTarget) {
-        state.todayTarget = 0;
-        state.todayDone = 0;
-        saveState();
-        showDonePanel(false, `今日航程已完成，目前位於第 ${state.pos} / ${TOTAL_STEPS} 格；請於明日 00:00（GMT+8）後再搖骰仔。`);
-        syncToSheet("完成今日航程");
-      } else loadNextStepQuestion();
+      else if (state.pos >= TOTAL_STEPS) { showDonePanel(true, `共耗時 ${state.dayCount} 日完成 24 格航行。`); syncToSheet("抵達終點(非洲東岸)"); }
+      else if (state.todayDone >= state.todayTarget) { state.todayTarget = 0; state.todayDone = 0; saveState(); showDonePanel(false, `今日航程已完成，目前位於第 ${state.pos} / ${TOTAL_STEPS} 格；請於明日 00:00（GMT+8）後再搖骰仔。`); syncToSheet("完成今日航程"); }
+      else loadNextStepQuestion();
     }
 
     function showDonePanel(reachedGoal, descText) {
-      document.getElementById("dice-panel").classList.add("hidden");
-      document.getElementById("quiz-panel").classList.add("hidden");
-      document.getElementById("done-panel").classList.remove("hidden");
+      document.getElementById("dice-panel").classList.add("hidden"); document.getElementById("quiz-panel").classList.add("hidden"); document.getElementById("done-panel").classList.remove("hidden");
       document.getElementById("done-tag").textContent = reachedGoal ? "航程完成" : "今日已達上限";
       document.getElementById("done-title").textContent = reachedGoal ? "已抵達非洲東岸" : "今日已搖骰仔";
       document.getElementById("done-desc").textContent = descText;
@@ -878,22 +723,12 @@
     function syncToSheet(statusText) {
       const el = document.getElementById("sheet-status");
       fetch(SCRIPT_URL, {
-        method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          classNo: state.classNo, studentName: state.name, score: state.pos, total: TOTAL_STEPS,
-          details: `HKT:${state.lastPlayDateHKT} | 第${state.dayCount}日 | 骰仔:${state.lastRoll}點 | ${statusText}`
-        })
-      })
-      .then(() => { el.textContent = `已同步至老師紀錄表（${state.lastPlayDateHKT} HKT）`; })
-      .catch(() => { el.textContent = "同步失敗，請截圖交予老師"; });
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ classNo: state.classNo, studentName: state.name, score: state.pos, total: TOTAL_STEPS, details: `HKT:${state.lastPlayDateHKT} | 第${state.dayCount}日 | 骰仔:${state.lastRoll}點 | ${statusText}` })
+      }).then(() => { el.textContent = `已同步至老師紀錄表（${state.lastPlayDateHKT} HKT）`; }).catch(() => { el.textContent = "同步失敗，請截圖交予老師"; });
     }
 
-    function logout() {
-      document.getElementById("game-screen").classList.add("hidden");
-      document.getElementById("login-screen").classList.remove("hidden");
-      previewStudentAvatar();
-    }
+    function logout() { document.getElementById("game-screen").classList.add("hidden"); document.getElementById("login-screen").classList.remove("hidden"); previewStudentAvatar(); }
   </script>
 </body>
 </html>
