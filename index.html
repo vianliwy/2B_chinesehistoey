@@ -33,13 +33,7 @@
       padding: 28px 16px 56px;
       min-height: 100vh;
     }
-    .container {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    /* 頁首 */
+    .container { width: 100%; max-width: 820px; margin: 0 auto; }
     .masthead {
       background: var(--card);
       border: 1px solid var(--line);
@@ -62,18 +56,8 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
-    .masthead h1 {
-      margin: 0;
-      font-size: 1.42rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--porcelain-deep);
-    }
-    .masthead p {
-      margin: 5px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .masthead h1 { margin: 0; font-size: 1.42rem; font-weight: 700; color: var(--porcelain-deep); }
+    .masthead p { margin: 5px 0 0; font-size: 0.9rem; color: var(--muted); }
     .route-tag {
       font-size: 0.82rem;
       color: var(--porcelain);
@@ -84,7 +68,6 @@
       font-weight: 600;
       white-space: nowrap;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -94,17 +77,13 @@
       margin-bottom: 18px;
     }
     .hidden { display: none !important; }
-
-    /* 表單 */
     .form-row {
       display: grid;
       grid-template-columns: 160px 1fr;
       gap: 14px;
       margin-bottom: 20px;
     }
-    @media (max-width: 560px) {
-      .form-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
     label {
       display: block;
       font-size: 0.86rem;
@@ -122,14 +101,8 @@
       color: var(--ink);
       background: var(--paper);
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
     }
-    input[type="text"]:focus {
-      border-color: var(--porcelain);
-      background: #fff;
-    }
-
-    /* 按鈕 */
+    input[type="text"]:focus { border-color: var(--porcelain); background: #fff; }
     button {
       width: 100%;
       padding: 13px 18px;
@@ -141,26 +114,12 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
-      transition: background 0.15s, transform 0.08s;
     }
     button:hover { background: var(--porcelain-deep); }
-    button:active { transform: translateY(1px); }
-    button:disabled {
-      background: #cbd5e1;
-      border-color: #cbd5e1;
-      color: #64748b;
-      cursor: not-allowed;
-    }
-    button.btn-secondary {
-      background: #fff;
-      color: var(--porcelain-deep);
-      border-color: #c7d4da;
-    }
-    button.btn-secondary:hover {
-      background: var(--celadon);
-    }
+    button:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    button.btn-secondary { background: #fff; color: var(--porcelain-deep); border-color: #c7d4da; }
+    button.btn-secondary:hover { background: var(--celadon); }
 
-    /* 角色選擇 */
     .preview-strip {
       display: flex;
       align-items: center;
@@ -187,9 +146,7 @@
       gap: 10px;
       margin-bottom: 18px;
     }
-    @media (max-width: 560px) {
-      .avatar-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 560px) { .avatar-grid { grid-template-columns: repeat(2, 1fr); } }
     .avatar-tile {
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -199,7 +156,6 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
     .avatar-tile:hover { border-color: var(--porcelain); background: var(--paper); }
     .avatar-tile.selected {
@@ -207,17 +163,8 @@
       background: var(--brass-soft);
       box-shadow: inset 0 0 0 1px var(--brass);
     }
-    .avatar-tile span {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .swatch-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
+    .avatar-tile span { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+    .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
     .swatch {
       width: 32px;
       height: 32px;
@@ -226,11 +173,8 @@
       box-shadow: 0 0 0 1px #cbd5e1;
       cursor: pointer;
     }
-    .swatch.selected {
-      box-shadow: 0 0 0 2px var(--porcelain-deep);
-    }
+    .swatch.selected { box-shadow: 0 0 0 2px var(--porcelain-deep); }
 
-    /* 狀態列 */
     .hud {
       display: flex;
       justify-content: space-between;
@@ -241,20 +185,9 @@
       border-bottom: 1px solid var(--line);
       margin-bottom: 18px;
     }
-    .hud-user {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hud-user .portrait {
-      width: 44px;
-      height: 44px;
-    }
-    .hud-metrics {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .hud-user { display: flex; align-items: center; gap: 12px; }
+    .hud-user .portrait { width: 44px; height: 44px; }
+    .hud-metrics { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
       font-size: 0.82rem;
       font-weight: 600;
@@ -264,13 +197,8 @@
       color: var(--porcelain-deep);
       border: 1px solid #c9dde3;
     }
-    .chip.brass {
-      background: var(--brass-soft);
-      color: #6f4e19;
-      border-color: #e3cfa8;
-    }
+    .chip.brass { background: var(--brass-soft); color: #6f4e19; border-color: #e3cfa8; }
 
-    /* 航線進度條 + 24格地圖 */
     .map-wrap {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -286,27 +214,10 @@
       color: var(--porcelain-deep);
       margin-bottom: 8px;
     }
-    .progress-track {
-      height: 6px;
-      background: #dce6ea;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--porcelain), var(--brass));
-      transition: width 0.35s ease;
-    }
-    .map-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
-    @media (max-width: 560px) {
-      .map-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    .progress-track { height: 6px; background: #dce6ea; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--porcelain), var(--brass)); transition: width 0.35s ease; }
+    .map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    @media (max-width: 560px) { .map-grid { grid-template-columns: repeat(4, 1fr); } }
     .cell {
       position: relative;
       min-height: 56px;
@@ -322,55 +233,15 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
-    .cell .idx {
-      position: absolute;
-      top: 3px;
-      left: 5px;
-      font-size: 0.64rem;
-      opacity: 0.65;
-      font-variant-numeric: tabular-nums;
-    }
-    .cell.passed {
-      background: #edf5f7;
-      border-color: #a9c7d1;
-      color: var(--porcelain);
-    }
-    .cell.landmark {
-      border-color: #d6be8e;
-      background: #fdf9f0;
-      color: #6f4e19;
-      font-weight: 600;
-    }
-    .cell.start {
-      border-color: var(--porcelain);
-      background: var(--celadon);
-      color: var(--porcelain-deep);
-      font-weight: 700;
-    }
-    .cell.goal {
-      border-color: var(--brass);
-      background: var(--brass-soft);
-      color: #5d3f10;
-      font-weight: 700;
-    }
-    .cell.current {
-      border: 2px solid var(--porcelain-deep);
-      box-shadow: 0 0 0 3px rgba(31, 78, 104, 0.14);
-      background: #fff;
-    }
-    .marker-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--brass);
-      margin-bottom: 3px;
-    }
+    .cell .idx { position: absolute; top: 3px; left: 5px; font-size: 0.64rem; opacity: 0.65; }
+    .cell.passed { background: #edf5f7; border-color: #a9c7d1; color: var(--porcelain); }
+    .cell.landmark { border-color: #d6be8e; background: #fdf9f0; color: #6f4e19; font-weight: 600; }
+    .cell.start { border-color: var(--porcelain); background: var(--celadon); color: var(--porcelain-deep); font-weight: 700; }
+    .cell.goal { border-color: var(--brass); background: var(--brass-soft); color: #5d3f10; font-weight: 700; }
+    .cell.current { border: 2px solid var(--porcelain-deep); box-shadow: 0 0 0 3px rgba(31, 78, 104, 0.14); background: #fff; }
+    .marker-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brass); margin-bottom: 3px; }
 
-    /* 骰仔面板 */
-    .dice-panel {
-      text-align: center;
-      padding: 12px 0 4px;
-    }
+    .dice-panel { text-align: center; padding: 12px 0 4px; }
     .dice-cube {
       width: 82px;
       height: 82px;
@@ -381,20 +252,13 @@
       color: var(--porcelain-deep);
       font-size: 2rem;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .dice-cube.rolling {
-      animation: pulse 0.14s infinite alternate;
-    }
-    @keyframes pulse {
-      from { transform: scale(0.96); }
-      to { transform: scale(1.05); }
-    }
+    .dice-cube.rolling { animation: pulse 0.14s infinite alternate; }
+    @keyframes pulse { from { transform: scale(0.96); } to { transform: scale(1.05); } }
 
-    /* 答題面板 */
     .mode-pill {
       display: inline-block;
       font-size: 0.78rem;
@@ -406,16 +270,8 @@
       color: var(--porcelain-deep);
       margin-bottom: 12px;
     }
-    .mode-pill.review {
-      background: var(--no-bg);
-      color: var(--no);
-    }
-    .q-text {
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.58;
-      margin-bottom: 16px;
-    }
+    .mode-pill.review { background: var(--no-bg); color: var(--no); }
+    .q-text { font-size: 1.1rem; font-weight: 700; line-height: 1.58; margin-bottom: 16px; }
     .opt-btn {
       width: 100%;
       text-align: left;
@@ -429,26 +285,11 @@
       font-weight: 500;
     }
     .opt-btn:hover { border-color: var(--porcelain); background: #fff; }
-    .opt-btn.selected {
-      border-color: var(--porcelain-deep);
-      background: var(--celadon);
-      font-weight: 700;
-    }
-    .feedback {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
+    .opt-btn.selected { border-color: var(--porcelain-deep); background: var(--celadon); font-weight: 700; }
+    .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.55; }
     .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #b7e1cb; }
     .feedback.no { background: var(--no-bg); color: var(--no); border: 1px solid #f2c2c2; }
-    .footnote {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .footnote { margin-top: 14px; text-align: center; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -462,7 +303,6 @@
       <div class="route-tag">南京 → 非洲東岸（24 格）</div>
     </header>
 
-    <!-- 1. 登入與角色選擇 -->
     <section id="login-screen" class="card">
       <div class="form-row">
         <div>
@@ -492,7 +332,6 @@
       <button onclick="enterGame()">登上寶船，開始航行</button>
     </section>
 
-    <!-- 2. 主畫面 -->
     <section id="game-screen" class="hidden">
       <div class="card">
         <div class="hud">
@@ -521,7 +360,6 @@
           <div class="map-grid" id="map-grid"></div>
         </div>
 
-        <!-- 搖骰仔 -->
         <div id="dice-panel" class="dice-panel">
           <div class="dice-cube" id="dice-cube">—</div>
           <div id="dice-msg" style="font-weight:600;margin-bottom:14px;color:var(--porcelain-deep);">
@@ -530,7 +368,6 @@
           <button id="roll-btn" onclick="rollDailyDice()">搖骰仔</button>
         </div>
 
-        <!-- 答題 -->
         <div id="quiz-panel" class="hidden">
           <div id="mode-pill" class="mode-pill">航程推進</div>
           <div class="q-text" id="q-text"></div>
@@ -540,7 +377,6 @@
           <button id="next-btn" class="hidden" style="margin-top:12px;" onclick="nextAction()">繼續</button>
         </div>
 
-        <!-- 完成 -->
         <div id="done-panel" class="hidden" style="text-align:center;padding:12px 0;">
           <div id="done-tag" class="mode-pill" style="margin-bottom:10px;">完成紀錄</div>
           <h2 id="done-title" style="margin:0 0 8px;color:var(--porcelain-deep);"></h2>
@@ -573,15 +409,8 @@
     const SWATCHES = ["#e3eff3", "#f4ece1", "#e6f0ec", "#eef0f6", "#f5e8e6", "#ece9e2"];
 
     const LANDMARKS = {
-      0: "南京",
-      3: "劉家港",
-      6: "占城",
-      9: "爪哇",
-      12: "滿剌加",
-      16: "錫蘭",
-      20: "忽魯謨斯",
-      22: "紅海",
-      24: "非洲東岸"
+      0: "南京", 3: "劉家港", 6: "占城", 9: "爪哇",
+      12: "滿剌加", 16: "錫蘭", 20: "忽魯謨斯", 22: "紅海", 24: "非洲東岸"
     };
 
     const questionPool = [
@@ -663,17 +492,12 @@
 
     initLoginUI();
 
-    function getStorageKey(classNo, name) {
-      return `zhenghe_s2_${classNo}_${name}`;
-    }
+    function getStorageKey(classNo, name) { return `zhenghe_s2_${classNo}_${name}`; }
 
     function enterGame() {
       const classNo = document.getElementById("classNo").value.trim();
       const name = document.getElementById("studentName").value.trim();
-      if (!classNo || !name) {
-        alert("請先填寫學號同姓名。");
-        return;
-      }
+      if (!classNo || !name) { alert("請先填寫學號同姓名。"); return; }
       currentKey = getStorageKey(classNo, name);
       const saved = localStorage.getItem(currentKey);
       if (saved) {
@@ -682,23 +506,18 @@
         state.avatarBg = selectedBg;
       } else {
         state = {
-          classNo, name,
-          avatar: selectedAvatar,
-          avatarBg: selectedBg,
-          pos: 0, dayCount: 0, lastRoll: null,
-          usedIds: [], todayTarget: 0, todayDone: 0
+          classNo, name, avatar: selectedAvatar, avatarBg: selectedBg,
+          pos: 0, dayCount: 0, lastRoll: null, usedIds: [], todayTarget: 0, todayDone: 0
         };
       }
       saveState();
-
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("game-screen").classList.remove("hidden");
       renderHUD();
       renderMap();
 
-      if (state.pos >= TOTAL_STEPS) {
-        showDonePanel(true);
-      } else if (state.todayTarget > 0 && state.todayDone < state.todayTarget) {
+      if (state.pos >= TOTAL_STEPS) showDonePanel(true);
+      else if (state.todayTarget > 0 && state.todayDone < state.todayTarget) {
         document.getElementById("dice-panel").classList.add("hidden");
         document.getElementById("quiz-panel").classList.remove("hidden");
         loadNextStepQuestion();
@@ -712,9 +531,7 @@
       }
     }
 
-    function saveState() {
-      if (currentKey && state) localStorage.setItem(currentKey, JSON.stringify(state));
-    }
+    function saveState() { if (currentKey && state) localStorage.setItem(currentKey, JSON.stringify(state)); }
 
     function renderHUD() {
       const p = document.getElementById("hud-portrait");
@@ -726,9 +543,7 @@
       document.getElementById("hud-pos").textContent = `${state.pos} / ${TOTAL_STEPS} 格`;
       document.getElementById("remain-label").textContent = state.pos >= TOTAL_STEPS ? "已抵終點" : `尚餘 ${TOTAL_STEPS - state.pos} 格`;
       document.getElementById("progress-fill").style.width = `${(state.pos / TOTAL_STEPS) * 100}%`;
-      document.getElementById("hud-today").textContent = state.todayTarget > 0
-        ? `今日 ${state.todayDone} / ${state.todayTarget} 格`
-        : "未搖骰仔";
+      document.getElementById("hud-today").textContent = state.todayTarget > 0 ? `今日 ${state.todayDone} / ${state.todayTarget} 格` : "未搖骰仔";
     }
 
     function renderMap() {
@@ -761,9 +576,7 @@
         if (state.lastRoll === 6 && r === 6) continue;
         candidates.push(r);
       }
-      if (candidates.length === 0) {
-        for (let r = minNeeded; r <= maxAllowed; r++) candidates.push(r);
-      }
+      if (candidates.length === 0) for (let r = minNeeded; r <= maxAllowed; r++) candidates.push(r);
       return candidates;
     }
 
@@ -774,7 +587,6 @@
       btn.disabled = true;
       cube.classList.add("rolling");
       msg.textContent = "正在擲骰...";
-
       const allowed = calcAllowedRolls();
       let count = 0;
       const timer = setInterval(() => {
@@ -785,14 +597,12 @@
           cube.classList.remove("rolling");
           const rolled = allowed[Math.floor(Math.random() * allowed.length)];
           cube.textContent = rolled;
-
           state.dayCount++;
           state.lastRoll = rolled;
           state.todayTarget = rolled;
           state.todayDone = 0;
           saveState();
           renderHUD();
-
           msg.textContent = `擲出 ${rolled} 點，今日須答啱 ${rolled} 格。`;
           setTimeout(() => {
             document.getElementById("dice-panel").classList.add("hidden");
@@ -805,10 +615,7 @@
 
     function pickUnusedQuestion() {
       let avail = questionPool.filter(q => !state.usedIds.includes(q.id));
-      if (avail.length === 0) {
-        state.usedIds = [];
-        avail = [...questionPool];
-      }
+      if (avail.length === 0) { state.usedIds = []; avail = [...questionPool]; }
       const chosen = avail[Math.floor(Math.random() * avail.length)];
       state.usedIds.push(chosen.id);
       saveState();
@@ -884,7 +691,6 @@
           saveState();
           renderHUD();
           renderMap();
-
           fb.className = "feedback ok";
           if (currentStepMistakes.length > 0) {
             pendingWrongQueue = [...currentStepMistakes];
@@ -905,27 +711,16 @@
     }
 
     function nextAction() {
-      if (pendingWrongQueue.length > 0) {
-        loadNextStepQuestion();
-      } else if (state.pos >= TOTAL_STEPS) {
-        showDonePanel(true);
-        syncToSheet("抵達終點(非洲東岸)");
-      } else if (state.todayDone >= state.todayTarget) {
-        state.todayTarget = 0;
-        state.todayDone = 0;
-        saveState();
-        showDonePanel(false);
-        syncToSheet("完成今日航程");
-      } else {
-        loadNextStepQuestion();
-      }
+      if (pendingWrongQueue.length > 0) loadNextStepQuestion();
+      else if (state.pos >= TOTAL_STEPS) { showDonePanel(true); syncToSheet("抵達終點(非洲東岸)"); }
+      else if (state.todayDone >= state.todayTarget) { state.todayTarget = 0; state.todayDone = 0; saveState(); showDonePanel(false); syncToSheet("完成今日航程"); }
+      else loadNextStepQuestion();
     }
 
     function showDonePanel(reachedGoal) {
       document.getElementById("dice-panel").classList.add("hidden");
       document.getElementById("quiz-panel").classList.add("hidden");
       document.getElementById("done-panel").classList.remove("hidden");
-
       if (reachedGoal) {
         document.getElementById("done-tag").textContent = "航程完成";
         document.getElementById("done-title").textContent = "已抵達非洲東岸";
@@ -939,19 +734,12 @@
 
     function syncToSheet(statusText) {
       const el = document.getElementById("sheet-status");
-      if (SCRIPT_URL === "YOUR_GOOGLE_SCRIPT_URL_HERE") {
-        el.textContent = "未設定 Google Sheet 網址（僅本機紀錄）";
-        return;
-      }
+      if (SCRIPT_URL === "YOUR_GOOGLE_SCRIPT_URL_HERE") { el.textContent = "未設定 Google Sheet 網址（僅本機紀錄）"; return; }
       fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
+        method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          classNo: state.classNo,
-          studentName: state.name,
-          score: state.pos,
-          total: TOTAL_STEPS,
+          classNo: state.classNo, studentName: state.name, score: state.pos, total: TOTAL_STEPS,
           details: `第${state.dayCount}日 | 骰仔:${state.lastRoll}點 | ${statusText}`
         })
       })
