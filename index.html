@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2B下西洋｜12日中史溫習室</title>
+  <title>2B下西洋｜12日中史溫習船</title>
   <style>
     :root {
       --ink: #1e2d38;
@@ -59,6 +59,7 @@
     }
     .masthead h1 { margin: 0; font-size: 1.38rem; font-weight: 700; color: var(--porcelain-deep); }
     .masthead p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .masthead-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .route-tag {
       font-size: 0.82rem;
       color: var(--porcelain);
@@ -229,7 +230,6 @@
     .opt-btn:hover { border-color: var(--porcelain); background: #fff; }
     .opt-btn.selected { border-color: var(--porcelain-deep); background: var(--celadon); font-weight: 700; }
 
-    /* 排序題 UI */
     .order-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--paper); border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; margin-bottom: 9px;
@@ -252,10 +252,13 @@
     <header class="masthead">
       <div>
         <div class="masthead-kicker">Secondary 2 Chinese History</div>
-        <h1>2B下西洋｜12日中史溫習室</h1>
+        <h1>2B下西洋｜12日中史溫習船</h1>
         <p>答題推進航程，12 日內由南京抵達非洲東岸（每日 00:00 HKT 更新）</p>
       </div>
-      <div class="route-tag">南京 → 非洲東岸（24 格）</div>
+      <div class="masthead-actions">
+        <button type="button" id="bgm-btn" class="btn-secondary tool-btn" onclick="toggleBGM()">音樂：關</button>
+        <div class="route-tag">南京 → 非洲東岸（24 格）</div>
+      </div>
     </header>
 
     <section id="login-screen" class="card">
@@ -420,6 +423,72 @@
       { id: "q31", type: "mcq", q: "下列哪一項不是明成祖遷都北京後，在邊境防禦方面的優勢？", options: ["實行「天子守邊」，皇帝可就近坐鎮並震懾漠北蒙古餘部", "鄰近北方邊塞與防線，縮短調兵馳援及通報軍情的時間", "配合長城與京師駐軍形成縱深防禦，拱衛京畿安全", "可藉渤海與長江天險形成雙重封鎖，令北方騎兵完全無法渡江"], answer: 3, explain: "北方騎兵主要威脅華北與長城防線，長江並非京師北防屏障。" }
     ];
 
+    // Web Audio 古風五聲音階音樂與音效
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmOn = false;
+    const scaleNotes = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
+    const melody = [0, 2, 3, 4, 3, 2, 1, 0, 3, 4, 5, 4, 3, 2, 0, 3];
+    let noteIdx = 0;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.55, vol = 0.04, type = "sine") {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.05);
+    }
+
+    function toggleBGM() {
+      initAudio();
+      const btn = document.getElementById("bgm-btn");
+      if (!bgmOn) {
+        bgmOn = true;
+        btn.textContent = "音樂：開";
+        bgmTimer = setInterval(() => {
+          const f = scaleNotes[melody[noteIdx % melody.length]];
+          playTone(f, 0.85, 0.03, "triangle");
+          noteIdx++;
+        }, 620);
+      } else {
+        bgmOn = false;
+        btn.textContent = "音樂：關";
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    function sfxDice() {
+      if (!bgmOn) return;
+      initAudio();
+      [392.00, 440.00, 523.25].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 0.045, "triangle"), i * 90));
+    }
+
+    function sfxCorrect() {
+      if (!bgmOn) return;
+      initAudio();
+      playTone(587.33, 0.18, 0.06, "sine");
+      setTimeout(() => playTone(880.00, 0.28, 0.06, "sine"), 120);
+    }
+
+    function sfxWrong() {
+      if (!bgmOn) return;
+      initAudio();
+      playTone(220.00, 0.22, 0.05, "sawtooth");
+    }
+
     function getHKTDateString() {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit"
@@ -572,6 +641,7 @@
       }
       const btn = document.getElementById("roll-btn"), cube = document.getElementById("dice-cube"), msg = document.getElementById("dice-msg");
       btn.disabled = true;
+      sfxDice();
       const allowed = calcAllowedRolls();
       const rolled = allowed[Math.floor(Math.random() * allowed.length)];
       state.dayCount++; state.lastRoll = rolled; state.lastPlayDateHKT = todayHKT; state.lastRollDateHKT = todayHKT;
@@ -677,16 +747,19 @@
 
       if (inMistakeReview) {
         if (isRight) {
+          sfxCorrect();
           pendingWrongQueue.shift(); fb.className = "feedback ok";
           fb.innerHTML = `<strong>重溫正確。</strong>${currentQuestion.explain}`;
           nextBtn.textContent = pendingWrongQueue.length > 0 ? "下一題錯題" : "完成錯題簿，繼續航行";
         } else {
+          sfxWrong();
           fb.className = "feedback no";
           fb.innerHTML = `<strong>仍未正確。</strong>參考答案：${formatCorrectAnswer(currentQuestion)}。${currentQuestion.explain}`;
           nextBtn.textContent = "再答一次此題";
         }
       } else {
         if (isRight) {
+          sfxCorrect();
           state.pos = Math.min(TOTAL_STEPS, state.pos + 1); state.todayDone++; saveState(); renderHUD(); renderMap();
           fb.className = "feedback ok";
           if (currentStepMistakes.length > 0) {
@@ -698,6 +771,7 @@
             nextBtn.textContent = (state.pos >= TOTAL_STEPS || state.todayDone >= state.todayTarget) ? "完成今日航程" : "下一格";
           }
         } else {
+          sfxWrong();
           currentStepMistakes.push(currentQuestion); fb.className = "feedback no";
           fb.innerHTML = `<strong>答錯，暫不前進。</strong>參考答案：${formatCorrectAnswer(currentQuestion)}。${currentQuestion.explain}<br>將先抽新題目，答對後須重溫此題。`;
           nextBtn.textContent = "抽取新題目";
